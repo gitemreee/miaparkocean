@@ -227,7 +227,7 @@ export const articles: Article[] = [
       {
         heading: "Dış denetim",
         body: [
-          "Mevzuatta belirlenen kriterleri taşıyan kooperatifler dış denetime tabidir. Yapı ruhsatı alınmış ve 100'den fazla ortağı bulunan yapı kooperatifleri bu kapsamdadır; 600 daireli MİA PARK OCEAN da bağımsız dış denetime tabi olacak ölçektedir. Dış denetçinin seçimi ve görevlendirilmesi güncel mevzuata uygun yürütülmelidir.",
+          "Mevzuatta belirlenen kriterleri taşıyan kooperatifler dış denetime tabidir. Yapı ruhsatı alınmış ve 100'den fazla ortağı bulunan yapı kooperatifleri bu kapsamdadır; 500 daireli MİA PARK OCEAN da bağımsız dış denetime tabi olacak ölçektedir. Dış denetçinin seçimi ve görevlendirilmesi güncel mevzuata uygun yürütülmelidir.",
         ],
       },
       {

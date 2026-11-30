@@ -50,7 +50,7 @@ export function Footer() {
               />
             </Link>
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-cream/85">
-              İzmit MİA Bölgesi'nde 600 daireden oluşan modern yaşam projesi. Tasarrufa dayalı faizsiz finansman, 60 ay vade ve %0 faiz ile.
+              İzmit MİA Bölgesi'nde 500 daireden oluşan modern yaşam projesi. Tasarrufa dayalı faizsiz finansman, 60 ay vade ve %0 faiz ile.
             </p>
 
             {/* Yapımcı, müteahhit ve satıcı yan yana: etiketler aynı hizada başlar,
