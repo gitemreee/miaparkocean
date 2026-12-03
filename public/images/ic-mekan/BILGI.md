@@ -14,7 +14,7 @@ tanımlı olmayan donatılar bilerek üretilmedi.
 
 | Dosya | Ne | Dayanağı |
 |---|---|---|
-| `01-1plus0-salon` | 1+0 açık plan salon | units.ts · 28 m², 472 daire |
+| `01-1plus0-salon` | 1+0 açık plan salon | units.ts · 28 m², 84 daire |
 | `02-1plus0-mutfak` | 1+0 mutfak detayı | units.ts · "modern mutfak tasarımı" |
 | `03-1plus0-balkon` | Balkondan dışarı | units.ts · "geniş balkon" |
 | `04-1plus0-banyo` | Kompakt banyo | — |

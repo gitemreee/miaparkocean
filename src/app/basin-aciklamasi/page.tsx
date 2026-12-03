@@ -85,7 +85,7 @@ export default function BasinAciklamasiPage() {
         </p>
         <p>
           Modern mimarisiyle Kocaeli&apos;nin silüetine değer katacak MİA PARK OCEAN, eşsiz deniz ve şehir manzaralı
-          daireleriyle ferah bir yaşam vaat ediyor. Toplamda 600 rezidanstan oluşan projemizde; her ihtiyaca ve bütçeye
+          daireleriyle ferah bir yaşam vaat ediyor. Toplamda 500 rezidanstan oluşan projemizde; her ihtiyaca ve bütçeye
           uygun 1+0, 1+1, 1+1 bahçe loft ve 2+1 bahçe dubleks seçeneklerimiz bulunuyor. Özellikle giriş katlarımızda tasarladığımız, her birinin
           kendine ait özel bahçesi bulunan loft ve dubleks dairelerimiz, müstakil ev konforunu rezidans ayrıcalığıyla birleştiriyor.
         </p>

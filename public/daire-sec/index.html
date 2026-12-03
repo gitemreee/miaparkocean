@@ -263,12 +263,12 @@ const GOMULU = /*GOMULU*/{};
 function grs(ad){ return GOMULU[ad] || ("/images/"+ad+".webp"); }
 
 const TIPLER = {
-  s:{ad:"1+0 Stüdyo", m2:28, adet:472, renk:"#9CCFDE",
+  s:{ad:"1+0 Stüdyo", m2:28, adet:84, renk:"#9CCFDE",
      odeme:"<b>1.000.000 TL peşinat</b> · <b>60 ay sabit taksit</b><br>Faiz yok · Banka yok · Kefil yok · Ara ödeme yok<br>Ev ve araç takası kabul edilir",
      galeri:["unit-1plus0-a","ic-mekan/01-1plus0-salon","plan-1plus0"],
      odalar:[["Salon","ic-mekan/01-1plus0-salon"],["Mutfak","ic-mekan/02-1plus0-mutfak"],
              ["Balkon","ic-mekan/03-1plus0-balkon"],["Banyo","ic-mekan/04-1plus0-banyo"]]},
-  b:{ad:"1+1 Daire", m2:50, adet:96, renk:"#2C7FA3",
+  b:{ad:"1+1 Daire", m2:50, adet:384, renk:"#2C7FA3",
      odeme:"<b>1.000.000 TL peşinat</b> · <b>60 ay sabit taksit</b><br>Faiz yok · Banka yok · Kefil yok · Ara ödeme yok<br>Ev ve araç takası kabul edilir",
      galeri:["unit-1plus1-a","ic-mekan/05-1plus1-salon","plan-1plus1"],
      odalar:[["Salon","ic-mekan/05-1plus1-salon"],["Yatak Odası","ic-mekan/06-1plus1-yatak-odasi"],
@@ -445,7 +445,7 @@ const fk=document.getElementById("filtreler");
 SIRA.forEach(kod=>{
   const b=document.createElement("button"); b.className="cip";
   b.setAttribute("aria-pressed", kod==="hepsi" ? "true":"false");
-  if(kod==="hepsi") b.innerHTML="Tümü <span class='adet'>600</span>";
+  if(kod==="hepsi") b.innerHTML="Tümü <span class='adet'>500</span>";
   else{
     const t=TIPLER[kod];
     b.innerHTML="<span class='nokta' style='background:"+t.renk+"'></span>"+t.ad+

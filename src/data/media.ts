@@ -37,3 +37,14 @@ export const promoVideo = {
   caption: "İki dakikada proje: mimari, daire tipleri, konum ve ödeme modeli",
   duration: "2:00",
 };
+
+// Kısa film — dikey (9:16), ~1 dk sosyal medya kurgusu (sosyal-medya/instagram-reel/
+// mia-reklam-filmi.mp4 ile aynı dosya). Ana sayfa galeri bölümünde kart olarak durur;
+// oynat'a basılmadan tek bayt inmez (preload="none"), yalnızca küçük kapak görseli yüklenir.
+export const shortFilm = {
+  file: "/videos/mia-reklam-filmi.mp4",
+  poster: "/images/film-kisa-poster.webp",
+  title: "MİA PARK OCEAN kısa film",
+  caption: "Konumdan sosyal alanlara, daire içlerinden site yaşamına projenin özeti tek filmde.",
+  duration: "1:04",
+};

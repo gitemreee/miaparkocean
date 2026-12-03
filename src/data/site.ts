@@ -9,7 +9,7 @@ export const site = {
   url: "https://miaparkocean.com",
   tagline: "Lüks Artık Ulaşılabilir.",
   description:
-    "İzmit MİA Bölgesi'nde 600 daireden oluşan modern yaşam projesi. Tasarrufa dayalı faizsiz finansman, 60 ay vade ve %0 faiz ile MİA PARK OCEAN.",
+    "İzmit MİA Bölgesi'nde 500 daireden oluşan modern yaşam projesi. Tasarrufa dayalı faizsiz finansman, 60 ay vade ve %0 faiz ile MİA PARK OCEAN.",
   developer: "S.S. Yahya Kaptan Birlik Yapı Kooperatifi",
   seller: "Ocean Gayrimenkul",
   sellerRole: "Tek Yetkili Satıcı",
@@ -61,7 +61,6 @@ export const socials = [
 
 export const nav = [
   { label: "Daireler", href: "/daireler" },
-  { label: "Neden Kooperatif?", href: "/kooperatif" },
   { label: "Bilgi Merkezi", href: "/bilgi-merkezi" },
   { label: "Belgeler", href: "/belgeler" },
   { label: "Bölgeler", href: "/bolgeler" },
@@ -70,6 +69,7 @@ export const nav = [
 
 // İkincil bağlantılar (footer)
 export const secondaryNav = [
+  { label: "Neden Kooperatif?", href: "/kooperatif" },
   { label: "Galeri", href: "/galeri" },
   { label: "İzmit MİA Bölgesi", href: "/bolge" },
   { label: "Değerleme", href: "/bolge#degerleme" },
