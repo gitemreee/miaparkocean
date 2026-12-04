@@ -259,7 +259,7 @@ BIRIM = [
          maddeler=[("koltuk", "Yaşam alanı"), ("mutfak", "Amerikan mutfak"), ("banyo", "Banyo"), ("balkon", "Balkon")]),
     dict(tip="2+1", ad="BAHÇE DUBLEKS", m2=("75", "100"), plan=[], gorsel="2-1-kesit.jpg", foto=["f-2-1.jpg"], kart=(9, 118), yon="sol", hedef=(148, 192.5),
          maddeler=[("koltuk", "Salon"), ("yatak", "Yatak odası"), ("yatak", "Çocuk odası"), ("mutfak", "Amerikan mutfak"), ("banyo", "Banyo"), ("filiz", "Geniş bahçe")]),
-    dict(tip="1+1", ad="DAİRE", m2=("36", "50"), plan=["plan-1-1-m.png"], foto=["f-1-1a.jpg", "f-1-1b.jpg"], kart=(GEN - 9 - BW, 8), yon="sag", hedef=(421, 131),
+    dict(tip="1+1", ad="DAİRE", m2=("36", "50"), plan=["plan-1-1-m.png"], foto=["f-1-1a.jpg", "f-1-1b.jpg"], kart=(GEN - 9 - BW, 8), yon="sag", hedef=(464, 134),
          maddeler=[("koltuk", "Salon"), ("yatak", "Yatak odası"), ("mutfak", "Amerikan mutfak"), ("banyo", "Banyo"), ("balkon", "Balkon")]),
 ]
 KART_W, KART_H = 130, 54
