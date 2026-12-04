@@ -199,15 +199,27 @@ YAKIN = [("yol", "D-100 Karayolu", "1 dk"), ("dalga", "İzmit Sahili", "2 dk"), 
 # yüksek çözünürlüklü olarak yeniden üretildi (kaynak/lokasyon-4k.png). Yer adları ve logo iğnesi burada eklenir.
 HARITA = dict(x=X(3, 12), y=36, w=PANEL - 24, h=100)
 LOK_PIN = (.552, .565)                                       # iğnenin ucu (görselin oranı olarak): müşterinin Canva'sındaki yer
-LOK_ETIKET = [("GÖLCÜK", .12, .61, 10, 700, ".2em"), ("İZMİT", .9, .61, 10, 700, ".2em"), ("İzmit Körfezi", .3, .4, 8, 600, ".22em")]
+# Yer adları müşterinin gönderdiği görseldeki etiketlerden; konumlar o görseldeki yerlerine göre.
+LOK_ETIKET = [("İZMİT", .9, .61, 10, 700, ".2em"), ("BAŞİSKELE", .13, .61, 10, 700, ".2em"), ("GÖLCÜK", .15, .2, 8.6, 700, ".2em"),
+              ("İzmit Körfezi", .27, .355, 8, 600, ".22em"), ("Altınova", .29, .082, 6.6, 701, ".06em"), ("Tavşancıl", .8, .112, 6.6, 701, ".06em"),
+              ("Ovacık", .88, .9, 7, 701, ".06em")]
+LOK_NOKTA = [("Başiskele Sahili", .155, .455, "sag"), ("Derince Limanı", .725, .25, "sag"), ("Seka Park", .905, .375, "sol"),
+             ("Kocaeli Meslek Yüksekokulu", .17, .73, "sag")]
 
 
 def dis_lokasyon():
     hx, hy, hw, hh = HARITA["x"], HARITA["y"], HARITA["w"], HARITA["h"]
     px, py = LOK_PIN[0] * hw, LOK_PIN[1] * hh
     et = "".join(f'<div class="a tek" style="left:{fx * hw - 25:.1f}mm;top:{fy * hh - 2.5:.1f}mm;width:50mm;text-align:center;font-size:{boy}pt;font-weight:{kal};'
-                 f'letter-spacing:{ara};padding-left:{ara};color:#fff;{"font-style:italic;" if kal < 700 else ""}'
+                 f'letter-spacing:{ara};padding-left:{ara};color:#fff;{"font-style:italic;" if kal == 600 else ""}'
                  f'text-shadow:0 0 1.6mm rgba(4,40,58,.95),0 0 .7mm rgba(4,40,58,.95),0 .3mm 1mm rgba(0,0,0,.6)">{ad}</div>' for ad, fx, fy, boy, kal, ara in LOK_ETIKET)
+    for ad, fx, fy, taraf in LOK_NOKTA:
+        x, y = fx * hw, fy * hh
+        yer = f"right:{hw - x + 2.4:.1f}mm" if taraf == "sol" else f"left:{x + 2.4:.1f}mm"
+        et += (f'<div class="a" style="left:{x - 1.2:.1f}mm;top:{y - 1.2:.1f}mm;width:2.4mm;height:2.4mm;border-radius:50%;background:#fff;border:.55mm solid {PETROL};'
+               f'box-shadow:0 .3mm 1mm rgba(0,0,0,.5)"></div>'
+               f'<div class="a tek" style="top:{y - 2.3:.1f}mm;{yer};padding:.9mm 1.9mm .8mm;border-radius:1.3mm;background:rgba(255,255,255,.95);color:{PETROL};'
+               f'font-size:6.4pt;font-weight:700;box-shadow:0 .5mm 1.6mm rgba(0,0,0,.4)">{ad}</div>')
     R, H, lg = 19.0, 51.0, 28.0                               # iğne: yarıçap, yükseklik, içindeki logonun genişliği (mm)
     yol = (f"M{R},{H} C{R * .5},{H * .74} 0,{H * .58} 0,{R} A{R},{R} 0 1 1 {2 * R},{R} C{2 * R},{H * .58} {R * 1.5},{H * .74} {R},{H} Z")
     igne = (f'<svg class="a" style="left:{px - R - 2:.1f}mm;top:{py - H - 2:.1f}mm;width:{2 * R + 4}mm;height:{H + 6}mm;overflow:visible;filter:drop-shadow(0 1.4mm 2.4mm rgba(0,0,0,.5))" '
