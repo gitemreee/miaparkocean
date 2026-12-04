@@ -257,14 +257,14 @@ BW = 122
 BIRIM = [
     dict(tip="1+0", ad="DAİRE", m2=("23", "28"), plan=["plan-1-0-m.png"], foto=["f-1-0a.jpg", "f-1-0b.jpg"], kart=(9, 8), yon="sol", hedef=(190, 131),
          maddeler=[("koltuk", "Yaşam alanı"), ("mutfak", "Amerikan mutfak"), ("banyo", "Banyo"), ("balkon", "Balkon")]),
-    dict(tip="2+1", ad="BAHÇE DUBLEKS", m2=("75", "100"), plan=[], gorsel="2-1-kesit.jpg", foto=["f-2-1.jpg"], kart=(9, 118), yon="sol", hedef=(181, 195),
+    dict(tip="2+1", ad="BAHÇE DUBLEKS", m2=("75", "100"), plan=[], gorsel="2-1-kesit.jpg", foto=["f-2-1.jpg"], kart=(9, 118), yon="sol", hedef=(153, 192.5),
          maddeler=[("koltuk", "Salon"), ("yatak", "Yatak odası"), ("yatak", "Çocuk odası"), ("mutfak", "Amerikan mutfak"), ("banyo", "Banyo"), ("filiz", "Geniş bahçe")]),
     dict(tip="1+1", ad="DAİRE", m2=("36", "50"), plan=["plan-1-1-m.png"], foto=["f-1-1a.jpg", "f-1-1b.jpg"], kart=(GEN - 9 - BW, 8), yon="sag", hedef=(426, 131),
          maddeler=[("koltuk", "Salon"), ("yatak", "Yatak odası"), ("mutfak", "Amerikan mutfak"), ("banyo", "Banyo"), ("balkon", "Balkon")]),
 ]
 KART_W, KART_H = 136, 54
 YAN = [
-    dict(ad="Kapalı Havuz ve Wellness", yazi="Yarı olimpik kapalı yüzme havuzu,<br>fitness salonu, sauna ve Türk hamamı", foto="c-havuz.jpg", kart=(GEN - 9 - KART_W, 142), yon="sag", hedef=(436, 195)),
+    dict(ad="Kapalı Havuz ve Wellness", yazi="Yarı olimpik kapalı yüzme havuzu,<br>fitness, sauna ve Türk hamamı", foto="c-havuz.jpg", kart=(GEN - 9 - KART_W, 142), yon="sag", hedef=(436, 195)),
 ]
 GOK = [  # gökyüzündeki küçük yuvarlaklar: merkez x, hedef (x, y)
     dict(ad="Peyzajlı Avlu ve Yürüyüş Yolları", foto="c-yol.jpg", x=222, hedef=(295, 164)),
@@ -336,7 +336,7 @@ def ic_yuz():
                  f'<img src="{kay(c["foto"])}" style="width:100%;height:100%;object-fit:cover;display:block"></div>'
                  f'<div class="a" style="left:{tx}mm;top:{ky}mm;width:{KART_W - KART_H - 12}mm;height:{KART_H}mm;display:flex;flex-direction:column;justify-content:center">'
                  f'<div class="fr tek" style="font-size:14.6pt;line-height:1.1;color:{PETROL}">{c["ad"]}</div>'
-                 f'<div class="tek" style="margin-top:2.4mm;font-size:10pt;font-weight:600;line-height:1.5;color:#29505f">{c["yazi"]}</div></div>')
+                 f'<div class="tek" style="margin-top:2.6mm;font-size:11.6pt;font-weight:600;line-height:1.45;color:#1f4553">{c["yazi"]}</div></div>')
         bas = (kx + KART_W - 1, ky + KART_H / 2 + 8) if sol else (kx + 1, ky + KART_H / 2 + 8)
         cizgi += _cizgi([bas, c["hedef"]])
         nokta += _nokta(*c["hedef"])
