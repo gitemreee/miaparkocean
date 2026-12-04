@@ -100,12 +100,10 @@ def acik_zemin(panel_bas, panel_son):
     return f'<div class="a" style="left:{sol}mm;top:0;width:{sag - sol}mm;height:{YUK}mm;background:linear-gradient(180deg,#fff 0,{KREM} 100%)"></div>'
 
 
-def alt_gradyan(panel_bas, panel_son, h=52):
-    """Açık panellerin altında aşağıdan yukarıya sönen petrol gradyanı (dalga görselinin yerine)."""
-    sol = 0 if panel_bas == 0 else X(panel_bas)
-    sag = GEN if panel_son == N else X(panel_son)
-    return (f'<div class="a" style="left:{sol}mm;top:{YUK - h}mm;width:{sag - sol}mm;height:{h}mm;background:linear-gradient(0deg,rgba(9,86,120,.92) 0,rgba(18,104,140,.74) 14%,'
-            f'rgba(26,116,150,.5) 30%,rgba(72,171,197,.3) 48%,rgba(146,209,223,.16) 66%,rgba(221,247,250,.06) 84%,rgba(221,247,250,0) 100%)"></div>')
+def alt_gradyan():
+    """Dış yüzün dört panelinde kesintisiz, tek alt gradyan: iç yüzdekiyle aynı koyu petrol, aşağıdan yukarıya sönüyor."""
+    return (f'<div class="a" style="left:0;top:0;width:{GEN}mm;height:{YUK}mm;background:linear-gradient(180deg,rgba(4,40,58,0) 78%,rgba(4,40,58,.14) 82%,'
+            f'rgba(4,40,58,.38) 86%,rgba(4,40,58,.66) 90%,rgba(4,40,58,.86) 93.5%,rgba(4,40,58,.95) 96.5%,{DERIN} 100%)"></div>')
 
 
 def dalga(panel, ayna=False):
@@ -186,14 +184,15 @@ def dis_kapak():
                  f'<div style="width:13mm;height:13mm;border-radius:50%;border:.3mm solid rgba(146,209,223,.8);display:flex;align-items:center;justify-content:center">{ikon(ik, 7, "#fff", 1.4)}</div>'
                  f'<div class="tek" style="margin-top:2.4mm;font-size:10pt;font-weight:700;color:#fff">{a}</div>'
                  f'<div class="tek" style="margin-top:.6mm;font-size:8pt;font-weight:500;color:{AQUA}">{bb}</div></div>' for ik, a, bb in ozel)
-    return (f'<div class="a" style="left:{x}mm;top:0;width:{w}mm;height:{YUK}mm;overflow:hidden;background:{DERIN}">'
-            f'<img src="{kay("kapak.jpg")}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%">'
-            f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,{KREM} 0,rgba(242,249,251,.97) 32.5%,rgba(242,249,251,.55) 37%,rgba(242,249,251,0) 42%,'
-            f'rgba(4,40,58,0) 64%,rgba(6,60,84,.82) 71%,rgba(5,52,74,.97) 77%,{DERIN} 100%)"></div></div>'
+    zemin = (f'<div class="a" style="left:{x}mm;top:0;width:{w}mm;height:{YUK}mm;overflow:hidden;background:{DERIN}">'
+             f'<img src="{kay("kapak.jpg")}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%">'
+             f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(242,249,251,.82) 0,rgba(242,249,251,.72) 21%,rgba(242,249,251,.42) 30%,'
+             f'rgba(242,249,251,.12) 36.5%,rgba(242,249,251,0) 42%,rgba(4,40,58,0) 58%,rgba(4,40,58,.3) 65%,rgba(4,40,58,.62) 72%,rgba(4,40,58,.72) 80%,rgba(4,40,58,.72) 100%)"></div></div>')
+    return (zemin,
             f'<img class="a" src="{LOGO}" style="left:{x + (w - lw) / 2}mm;top:11mm;width:{lw}mm">'
             f'<div class="a tek" style="left:{x}mm;top:{16.5 + lh}mm;width:{w}mm;text-align:center;font-size:9pt;font-weight:700;letter-spacing:.3em;padding-left:.3em;color:{PETROL}">'
             f'İZMİT\'İN YENİ YAŞAM MERKEZİ</div>'
-            f'<div class="a" style="left:{x + 9}mm;top:201mm;width:{w - 18}mm;display:flex">{oz}</div>'
+            f'<div class="a" style="left:{x + 9}mm;top:201mm;width:{w - 18}mm;display:flex;text-shadow:0 .3mm 1.6mm rgba(2,24,36,.8)">{oz}</div>'
             f'<div class="a" style="left:{x + (w - 26) / 2}mm;top:231mm;width:26mm;height:.4mm;background:{METAL}"></div>'
             f'<div class="a" style="left:{x}mm;top:235mm;width:{w}mm;display:flex;align-items:center;justify-content:center;gap:2.4mm;color:#fff">{ikon("tel", 5.2, "#fff", 2)}'
             f'<span class="tek" style="font-size:17pt;font-weight:700;letter-spacing:.03em">444 10 58</span></div>'
@@ -257,11 +256,11 @@ def dis_lokasyon():
 # kart = (sol, üst) sayfa mm; hedef = çizginin indiği nokta. Konumlar geneldir (belirli bir daireyi göstermez).
 BW = 122
 BIRIM = [
-    dict(tip="1+0", ad="DAİRE", m2=("23", "28"), plan=["plan-1-0-m.png"], foto=["c-1-0a.jpg", "c-1-0b.jpg"], kart=(9, 9), yon="sol", hedef=(190, 131),
+    dict(tip="1+0", ad="DAİRE", m2=("23", "28"), plan=["plan-1-0-m.png"], foto=["f-1-0a.jpg", "f-1-0b.jpg"], kart=(9, 8), yon="sol", hedef=(190, 131),
          maddeler=[("koltuk", "Yaşam alanı"), ("mutfak", "Amerikan mutfak"), ("banyo", "Banyo"), ("balkon", "Balkon")]),
-    dict(tip="2+1", ad="BAHÇE DUBLEKS", m2=("75", "100"), plan=[], gorsel="2-1-kesit.jpg", foto=["c-2-1a.jpg", "c-2-1b.jpg"], kart=(9, 117), yon="sol", hedef=(181, 195),
+    dict(tip="2+1", ad="BAHÇE DUBLEKS", m2=("75", "100"), plan=[], gorsel="2-1-kesit.jpg", foto=["f-2-1.jpg"], kart=(9, 118), yon="sol", hedef=(181, 195),
          maddeler=[("koltuk", "Salon"), ("yatak", "Yatak odası"), ("yatak", "Çocuk odası"), ("mutfak", "Amerikan mutfak"), ("banyo", "Banyo"), ("filiz", "Geniş bahçe")]),
-    dict(tip="1+1", ad="DAİRE", m2=("36", "50"), plan=["plan-1-1-m.png"], foto=["c-1-1a.jpg", "c-1-1b.jpg"], kart=(GEN - 9 - BW, 9), yon="sag", hedef=(426, 131),
+    dict(tip="1+1", ad="DAİRE", m2=("36", "50"), plan=["plan-1-1-m.png"], foto=["f-1-1a.jpg", "f-1-1b.jpg"], kart=(GEN - 9 - BW, 8), yon="sag", hedef=(426, 131),
          maddeler=[("koltuk", "Salon"), ("yatak", "Yatak odası"), ("mutfak", "Amerikan mutfak"), ("banyo", "Banyo"), ("balkon", "Balkon")]),
 ]
 KART_W, KART_H = 132, 54
@@ -292,29 +291,30 @@ def _yuvarlak(cx, cy, d, ad):
 
 
 def birim_karti(c):
-    """Daire tipi kartı: başlık + m², kat planı, oda listesi; alt kenarda iki yuvarlak iç mekân fotoğrafı."""
+    """Daire tipi kartı: başlık + m², kat planı (2+1'de kesit görseli), oda listesi; altında geniş iç mekân fotoğrafları."""
     kx, ky = c["kart"]
-    cift = len(c["plan"]) == 2
-    ph = 38 if cift else 46
-    kh = 19 + ph + (11 if cift else 3)
+    gorsel = c.get("gorsel")
+    govde = 42 if gorsel else 46                                 # plan / kesit yüksekliği
+    fh = 38 if len(c["foto"]) == 1 else 34                       # fotoğraf şeridi yüksekliği
+    kh = 19 + govde + 3 + fh + 4
     s = (f'<div class="a" style="left:{kx}mm;top:{ky}mm;width:{BW}mm;height:{kh}mm;border-radius:5mm;background:rgba(255,255,255,.96);box-shadow:0 1.6mm 5mm rgba(4,40,58,.35)"></div>'
          f'<div class="a" style="left:{kx + 5}mm;top:{ky + 4.6}mm;width:{BW - 10}mm;display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:2mm;border-bottom:.3mm solid {AQUA}">'
          f'<div style="display:flex;align-items:baseline;gap:2.2mm"><span class="fr tek" style="font-size:21pt;line-height:.9;color:{PETROL}">{c["tip"]}</span>'
          f'<span class="tek" style="font-size:8.4pt;font-weight:700;letter-spacing:.16em;color:{PETROL}">{c["ad"]}</span></div>' + m2_cip(*c["m2"]) + '</div>')
-    if cift:
-        for i, (ad, et) in enumerate(zip(c["plan"], ("ALT KAT", "ÜST KAT"))):
-            s += (plan(kx + 3 + i * 39, ky + 18.5, ph, ph, ad)
-                  + f'<div class="a tek" style="left:{kx + 3 + i * 39}mm;top:{ky + 18.5 + ph + .6}mm;width:{ph}mm;text-align:center;font-size:6pt;font-weight:700;letter-spacing:.2em;color:{OKYANUS}">{et}</div>')
-        s += liste(kx + 84, ky + 19.5, c["maddeler"], 5.3, 7.4)
-    elif c.get("gorsel"):                                   # 2+1: kat planı yerine müşterinin gönderdiği kesit görseli (bütün hâliyle)
-        s += (f'<div class="a" style="left:{kx + 5}mm;top:{ky + 19.5}mm;width:70mm;height:44mm;border-radius:2mm;overflow:hidden">'
-              f'<img src="{kay(c["gorsel"])}" style="width:100%;height:100%;object-fit:cover;display:block"></div>'
-              + liste(kx + 80, ky + 21, c["maddeler"], 5.5, 7.6))
+    kutu = lambda x, y, w, h, ad: (f'<div class="a" style="left:{x}mm;top:{y}mm;width:{w}mm;height:{h}mm;border-radius:2.4mm;overflow:hidden">'
+                                   f'<img src="{kay(ad)}" style="width:100%;height:100%;object-fit:cover;display:block"></div>')
+    if gorsel:                                                   # 2+1: kat planı yerine müşterinin gönderdiği kesit görseli
+        s += kutu(kx + 5, ky + 19, 70, govde, gorsel) + liste(kx + 80, ky + 20, c["maddeler"], 5.4, 7.6)
     else:
-        s += plan(kx + 3, ky + 18.5, 69, ph, c["plan"][0]) + liste(kx + 77, ky + 22, c["maddeler"], 5.8, 7.8)
-    d = 40
-    s += _yuvarlak(kx + 60, ky + kh + 14, d, c["foto"][0]) + _yuvarlak(kx + 101.5, ky + kh + 14, d, c["foto"][1])
-    bas = (kx + BW - .5, ky + kh * .55) if c["yon"] == "sol" else (kx + .5, ky + kh * .55)
+        s += plan(kx + 3, ky + 18.5, 69, govde, c["plan"][0]) + liste(kx + 77, ky + 22, c["maddeler"], 5.8, 7.8)
+    fy = ky + 19 + govde + 3
+    if len(c["foto"]) == 1:
+        s += kutu(kx + 5, fy, BW - 10, fh, c["foto"][0])
+    else:
+        fw = (BW - 10 - 3) / 2
+        s += kutu(kx + 5, fy, fw, fh, c["foto"][0]) + kutu(kx + 5 + fw + 3, fy, fw, fh, c["foto"][1])
+    by = ky + 19 + govde / 2
+    bas = (kx + BW - .5, by) if c["yon"] == "sol" else (kx + .5, by)
     return s, _cizgi([bas, c["hedef"]]), _nokta(*c["hedef"])
 
 
@@ -386,7 +386,8 @@ def belge(kilavuz=False):
         et = lambda adlar: "".join(f'<div class="etiket" style="left:{TASMA + i * PANEL + 2}mm">{a}</div>' for i, a in enumerate(adlar))
         k1 = cizgi + et(["Proje Detayları", "Yaşam Alanları", "ÖN KAPAK", "Lokasyon"])
         k2 = cizgi + et(["İÇ YÜZ · 1", "İÇ YÜZ · 2", "İÇ YÜZ · 3", "İÇ YÜZ · 4"])
-    dis = acik_zemin(0, 2) + acik_zemin(3, 4) + alt_gradyan(0, 2) + alt_gradyan(3, 4) + dis_detaylar() + dis_yasam() + dis_lokasyon() + dis_kapak()
+    kapak_zemin, kapak_yazi = dis_kapak()
+    dis = acik_zemin(0, 2) + acik_zemin(3, 4) + kapak_zemin + alt_gradyan() + dis_detaylar() + dis_yasam() + dis_lokasyon() + kapak_yazi
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
             f'<div class="sayfa" id="dis">{dis}{k1}</div><div class="sayfa" id="ic">{ic_yuz()}{k2}</div></body></html>')
 
@@ -474,14 +475,13 @@ def hazirla():
         (os.path.join(ROOT, "public", "images", "night-gate.webp"), 62 / 36.5, "detay-aydinlatma.jpg", (.5, .5), 62),
         (ic("09-loft-salon.webp"), 62 / 36.5, "detay-ic-mekan.jpg", (.5, .5), 62),
         (os.path.join(KAYNAK, "kapali-havuz.jpg"), 62 / 36.5, "detay-havuz.jpg", (.5, .5), 62),
-        (ic("01-1plus0-salon.webp"), 1, "c-1-0a.jpg", (.62, .5), 40),
-        (ic("03-1plus0-balkon.webp"), 1, "c-1-0b.jpg", (.7, .5), 40),
-        (ic("05-1plus1-salon.webp"), 1, "c-1-1a.jpg", (.6, .5), 40),
-        (ic("06-1plus1-yatak-odasi.webp"), 1, "c-1-1b.jpg", (.5, .5), 40),
+        (ic("01-1plus0-salon.webp"), 54.5 / 34, "f-1-0a.jpg", (.5, .55), 54.5),
+        (ic("03-1plus0-balkon.webp"), 54.5 / 34, "f-1-0b.jpg", (.5, .55), 54.5),
+        (ic("05-1plus1-salon.webp"), 54.5 / 34, "f-1-1a.jpg", (.5, .55), 54.5),
+        (ic("06-1plus1-yatak-odasi.webp"), 54.5 / 34, "f-1-1b.jpg", (.5, .55), 54.5),
         # 2+1: müşterinin gönderdiği iki görsel — kesit kartta bütün olarak, loft salon iki yuvarlakta (oturma ve mutfak tarafı)
-        (os.path.join(ROOT, "public", "images", "unit-2plus1-cutaway.webp"), 70 / 44, "2-1-kesit.jpg", (.5, .5), 70),
-        (os.path.join(ROOT, "public", "images", "unit-2plus1-a.webp"), 1, "c-2-1a.jpg", (.14, .5), 40),
-        (os.path.join(ROOT, "public", "images", "unit-2plus1-a.webp"), 1, "c-2-1b.jpg", (.9, .5), 40),
+        (os.path.join(ROOT, "public", "images", "unit-2plus1-cutaway.webp"), 70 / 42, "2-1-kesit.jpg", (.5, .5), 70),
+        (os.path.join(ROOT, "public", "images", "unit-2plus1-a.webp"), 112 / 38, "f-2-1.jpg", (.5, .62), 112),
         (os.path.join(KAYNAK, "kapali-havuz.jpg"), 1, "c-havuz.jpg", (.45, .5), 50),
         (fk("26-yuruyus-yolu.jpg"), 1, "c-yol.jpg", (.5, .68), 44),
         (fk("25-sus-havuzu.jpg"), 1, "c-sus.jpg", (.5, .66), 44),
