@@ -286,7 +286,7 @@ BW = 122
 BIRIM = [
     dict(tip="1+0", ad="DAİRE", m2=("23", "28"), plan=["plan-1-0-m.png"], foto=["c-1-0a.jpg", "c-1-0b.jpg"], kart=(9, 9), yon="sol", hedef=(190, 131),
          maddeler=[("koltuk", "Yaşam alanı"), ("mutfak", "Amerikan mutfak"), ("banyo", "Banyo"), ("balkon", "Balkon")]),
-    dict(tip="2+1", ad="BAHÇE DUBLEKS", m2=("75", "100"), plan=["plan-2-1-alt-m.png", "plan-2-1-ust-m.png"], foto=["c-2-1a.jpg", "c-2-1b.jpg"], kart=(9, 117), yon="sol", hedef=(181, 195),
+    dict(tip="2+1", ad="BAHÇE DUBLEKS", m2=("75", "100"), plan=[], gorsel="2-1-kesit.jpg", foto=["c-2-1a.jpg", "c-2-1b.jpg"], kart=(9, 117), yon="sol", hedef=(181, 195),
          maddeler=[("koltuk", "Salon"), ("yatak", "Yatak odası"), ("yatak", "Çocuk odası"), ("mutfak", "Amerikan mutfak"), ("banyo", "Banyo"), ("filiz", "Geniş bahçe")]),
     dict(tip="1+1", ad="DAİRE", m2=("36", "50"), plan=["plan-1-1-m.png"], foto=["c-1-1a.jpg", "c-1-1b.jpg"], kart=(GEN - 9 - BW, 9), yon="sag", hedef=(426, 131),
          maddeler=[("koltuk", "Salon"), ("yatak", "Yatak odası"), ("mutfak", "Amerikan mutfak"), ("banyo", "Banyo"), ("balkon", "Balkon")]),
@@ -333,6 +333,10 @@ def birim_karti(c):
             s += (plan(kx + 3 + i * 39, ky + 18.5, ph, ph, ad)
                   + f'<div class="a tek" style="left:{kx + 3 + i * 39}mm;top:{ky + 18.5 + ph + .6}mm;width:{ph}mm;text-align:center;font-size:6pt;font-weight:700;letter-spacing:.2em;color:{OKYANUS}">{et}</div>')
         s += liste(kx + 84, ky + 19.5, c["maddeler"], 5.3, 7.4)
+    elif c.get("gorsel"):                                   # 2+1: kat planı yerine müşterinin gönderdiği kesit görseli (bütün hâliyle)
+        s += (f'<div class="a" style="left:{kx + 5}mm;top:{ky + 19.5}mm;width:70mm;height:44mm;border-radius:2mm;overflow:hidden">'
+              f'<img src="{kay(c["gorsel"])}" style="width:100%;height:100%;object-fit:cover;display:block"></div>'
+              + liste(kx + 80, ky + 21, c["maddeler"], 5.5, 7.6))
     else:
         s += plan(kx + 3, ky + 18.5, 69, ph, c["plan"][0]) + liste(kx + 77, ky + 22, c["maddeler"], 5.8, 7.8)
     d = 40
@@ -502,8 +506,10 @@ def hazirla():
         (ic("03-1plus0-balkon.webp"), 1, "c-1-0b.jpg", (.7, .5), 40),
         (ic("05-1plus1-salon.webp"), 1, "c-1-1a.jpg", (.6, .5), 40),
         (ic("06-1plus1-yatak-odasi.webp"), 1, "c-1-1b.jpg", (.5, .5), 40),
-        (os.path.join(ROOT, "public", "images", "unit-2plus1-cutaway.webp"), 1, "c-2-1a.jpg", (.42, .5), 40),      # müşterinin Canva'sındaki 2+1 görselleri
-        (os.path.join(ROOT, "public", "images", "unit-2plus1-a.webp"), 1, "c-2-1b.jpg", (.22, .5), 40),
+        # 2+1: müşterinin gönderdiği iki görsel — kesit kartta bütün olarak, loft salon iki yuvarlakta (oturma ve mutfak tarafı)
+        (os.path.join(ROOT, "public", "images", "unit-2plus1-cutaway.webp"), 70 / 44, "2-1-kesit.jpg", (.5, .5), 70),
+        (os.path.join(ROOT, "public", "images", "unit-2plus1-a.webp"), 1, "c-2-1a.jpg", (.14, .5), 40),
+        (os.path.join(ROOT, "public", "images", "unit-2plus1-a.webp"), 1, "c-2-1b.jpg", (.9, .5), 40),
         (os.path.join(KAYNAK, "kapali-havuz.jpg"), 1, "c-havuz.jpg", (.45, .5), 50),
         (fk("26-yuruyus-yolu.jpg"), 1, "c-yol.jpg", (.5, .68), 44),
         (fk("25-sus-havuzu.jpg"), 1, "c-sus.jpg", (.5, .66), 44),
