@@ -136,7 +136,7 @@ def plan(x, y, w, h, ad):
 
 
 DETAY = [
-    ("detay-balkon.jpg", "50% 45%", "Geniş Balkonlar", "Açık havada dinlenmek ve manzaranın tadını çıkarmak için geniş balkonlar."),
+    ("detay-balkon.jpg", "50% 50%", "Geniş Balkonlar", "Açık havada dinlenmek ve manzaranın tadını çıkarmak için geniş balkonlar."),
     ("detay-cephe.jpg", "50% 35%", "Modern Cephe Tasarımı", "Akıcı cephe çizgileri, cam korkuluklar ve ahşap detaylarla güçlü bir mimari kimlik."),
     ("detay-aydinlatma.jpg", "50% 55%", "Mimari Aydınlatma", "LED ışık çizgileri ve özel peyzaj aydınlatmalarıyla gece de etkileyici bir atmosfer."),
     ("detay-ic-mekan.jpg", "50% 50%", "Fonksiyonel İç Mekânlar", "Yüksek tavanlı loft konsepti, açık mutfak ve özenle tasarlanmış yaşam alanları."),
@@ -159,12 +159,13 @@ def dis_detaylar():
 
 def dis_yasam():
     return (baslik(1, "Sosyal Yaşam", "Yaşam Alanları")
-            + foto(X(1, 12), 33, PANEL - 24, 112, "yasam-avlu.jpg", "50% 62%")
-            + f'<div class="a" style="left:{X(1, 12)}mm;top:152mm;width:{PANEL - 24}mm">'
+            + foto(X(1, 12), 33, PANEL - 24, 74, "yasam-teras.jpg", "50% 50%")          # müşterinin gönderdiği teras fotoğrafı
+            + f'<div class="a" style="left:{X(1, 12)}mm;top:114mm;width:{PANEL - 24}mm">'
               f'<div class="fr" style="font-size:15pt;line-height:1.15;color:{PETROL}">Aile yaşamının ayrıcalığı</div>'
               f'<div style="margin-top:2.6mm;font-size:8.4pt;font-weight:400;line-height:1.55;color:#29505f">'
               f'MİA PARK OCEAN; modern mimarisi, yeşil alanları ve sosyal yaşam alanlarıyla ailenizle birlikte güvenli ve huzurlu bir yaşam sunar.</div></div>'
-            + foto(X(1, 12), 178, PANEL - 24, 52, "yasam-havuz.jpg", "50% 60%"))
+            + foto(X(1, 12), 146, (PANEL - 27) / 2, 84, "yasam-avlu.jpg", "50% 62%")
+            + foto(X(1, 12) + (PANEL - 27) / 2 + 3, 146, (PANEL - 27) / 2, 84, "yasam-havuz.jpg", "50% 60%"))
 
 
 def dis_kapak():
@@ -461,10 +462,11 @@ def hazirla():
     kw = KIRIM[2] - KIRIM[1]
     # (kaynak, hedef oran = genişlik/yükseklik, çıktı, kırpma konumu, baskıdaki genişlik mm)
     isler = [
-        (fk("04-avlu.jpg"), (PANEL - 24) / 112, "yasam-avlu.jpg", (.5, .62), PANEL - 24),
-        (fk("25-sus-havuzu.jpg"), (PANEL - 24) / 52, "yasam-havuz.jpg", (.5, .62), PANEL - 24),
+        (os.path.join(KAYNAK, "musteri-teras-4k.png"), (PANEL - 24) / 74, "yasam-teras.jpg", (.5, .5), PANEL - 24, False),
+        (fk("04-avlu.jpg"), (PANEL - 27) / 2 / 84, "yasam-avlu.jpg", (.5, .62), (PANEL - 27) / 2),
+        (fk("25-sus-havuzu.jpg"), (PANEL - 27) / 2 / 84, "yasam-havuz.jpg", (.5, .7), (PANEL - 27) / 2),
         (os.path.join(KAYNAK, "kapak-gunduz-4k.png"), kw / YUK, "kapak.jpg", (.5, .5), kw),
-        (fk("21-balkon-disaridan.jpg"), 62 / 36.5, "detay-balkon.jpg", (.5, .45), 62),
+        (os.path.join(KAYNAK, "musteri-balkon-4k.png"), 62 / 36.5, "detay-balkon.jpg", (.8, .5), 62, False),      # müşterinin gönderdiği balkon fotoğrafı
         (fk("03-cephe.jpg"), 62 / 36.5, "detay-cephe.jpg", (.5, .3), 62),
         (os.path.join(ROOT, "public", "images", "night-gate.webp"), 62 / 36.5, "detay-aydinlatma.jpg", (.5, .5), 62),
         (ic("09-loft-salon.webp"), 62 / 36.5, "detay-ic-mekan.jpg", (.5, .5), 62),
@@ -483,8 +485,8 @@ def hazirla():
         (os.path.join(KAYNAK, "panorama-7k.jpg"), GEN / YUK, "panorama-baski.jpg", (.5, .5), GEN),
     ]
     rapor = []
-    for yol, oran, cikti, konum, mm in isler:
-        w, h = kirp(yol, oran, cikti, konum, en_px=None if mm > 100 else 1200)
+    for yol, oran, cikti, konum, mm, *ek in isler:                # ek[0] = False: müşterinin fotoğrafı, renklerine dokunma
+        w, h = kirp(yol, oran, cikti, konum, marka=not ek or ek[0], en_px=None if mm > 100 else 1200)
         rapor.append((cikti, os.path.relpath(yol, ROOT), round(w / (mm / 25.4))))
     w, h = kirp(os.path.join(KAYNAK, "lokasyon-4k.png"), HARITA["w"] / HARITA["h"], "lokasyon.jpg", (.5, .5), marka=False)
     rapor.append(("lokasyon.jpg", "baski/brosur-61x26/kaynak/lokasyon-4k.png", round(w / (HARITA["w"] / 25.4))))
