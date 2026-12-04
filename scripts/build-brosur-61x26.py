@@ -4,9 +4,10 @@
 (Ocean_Dis_Yuz_Yeni_Baski, 610×260 mm) marka kimliğine çekilmiş, yüksek çözünürlüklü yeniden kurulumu.
 
 Panel sırası ve içerik Canva'daki gibi:
-  DIŞ YÜZ (sayfa 1): Daire Planları | Yaşam Alanları | ÖN KAPAK (gündüz, kampanya) | Lokasyon (doğal renkli uydu)
+  DIŞ YÜZ (sayfa 1): Proje Detayları | Yaşam Alanları | ÖN KAPAK (gündüz) | Lokasyon (doğal renkli uydu)
   İÇ YÜZ  (sayfa 2): dört panel boyunca tek karşıdan fotoğraf (kapıda tabela); üzerinde çizgiyle bağlanan
-                     yuvarlak fotoğraflı açıklamalar: 1+0, 1+1, 2+1, kapalı havuz, avlu, süs havuzları
+                     kartlar: her daire tipi için kat planı + iç mekân fotoğrafları; kapalı havuz, avlu, süs havuzları
+  Broşürde fiyat bilgisi yok (müşteri isteği).
 
 Baskı PDF'i: 616×266 mm (her kenarda 3 mm taşma). Kırımlar taşmalı sayfada x = 155,5 / 308 / 460,5 mm.
 Renkler: petrol paleti (altın, düz turkuaz, pembe yok). Yazılar: Fraunces + Manrope. Logo: asıl metalik logo
@@ -134,19 +135,26 @@ def plan(x, y, w, h, ad):
     return f'<img class="a" src="{src(os.path.join(K80, ad))}" style="left:{x}mm;top:{y}mm;width:{w}mm;height:{h}mm;object-fit:contain">'
 
 
-def dis_planlar():
-    kat = lambda x, y, ad: f'<div class="a tek" style="left:{x}mm;top:{y}mm;width:42mm;text-align:center;font-size:6.4pt;font-weight:700;letter-spacing:.2em;color:{OKYANUS}">{ad}</div>'
-    return (baslik(0, "MİA Park Ocean", "Daire Planları")
-            + tip_basligi(0, 32, "1+0", "DAİRE", "23", "28")
-            + plan(X(0, 10), 47, 76, 49, "plan-1-0-m.png")
-            + liste(X(0, 94), 56, [("koltuk", "Yaşam alanı"), ("mutfak", "Amerikan mutfak"), ("banyo", "Banyo"), ("balkon", "Balkon")])
-            + tip_basligi(0, 100, "1+1", "DAİRE", "36", "50")
-            + plan(X(0, 10), 115, 76, 49, "plan-1-1-m.png")
-            + liste(X(0, 94), 121, [("koltuk", "Salon"), ("yatak", "Yatak odası"), ("mutfak", "Amerikan mutfak"), ("banyo", "Banyo"), ("balkon", "Balkon")])
-            + tip_basligi(0, 168, "2+1", "BAHÇE DUBLEKS", "75", "100")
-            + plan(X(0, 9), 182, 42, 42, "plan-2-1-alt-m.png") + plan(X(0, 52), 182, 42, 42, "plan-2-1-ust-m.png")
-            + kat(X(0, 9), 225, "ALT KAT") + kat(X(0, 52), 225, "ÜST KAT")
-            + liste(X(0, 98), 185, [("koltuk", "Salon"), ("yatak", "Yatak odası"), ("yatak", "Çocuk odası"), ("mutfak", "Amerikan mutfak"), ("banyo", "Banyo"), ("filiz", "Geniş bahçe")], 5.9, 7.8))
+DETAY = [
+    ("detay-balkon.jpg", "50% 45%", "Geniş Balkonlar", "Açık havada dinlenmek ve manzaranın tadını çıkarmak için geniş balkonlar."),
+    ("detay-cephe.jpg", "50% 35%", "Modern Cephe Tasarımı", "Akıcı cephe çizgileri, cam korkuluklar ve ahşap detaylarla güçlü bir mimari kimlik."),
+    ("detay-aydinlatma.jpg", "50% 55%", "Mimari Aydınlatma", "LED ışık çizgileri ve özel peyzaj aydınlatmalarıyla gece de etkileyici bir atmosfer."),
+    ("detay-ic-mekan.jpg", "50% 50%", "Fonksiyonel İç Mekânlar", "Yüksek tavanlı loft konsepti, açık mutfak ve özenle tasarlanmış yaşam alanları."),
+    ("detay-havuz.jpg", "50% 55%", "Kapalı Havuz ve Wellness", "Özenle tasarlanmış bir dinlenme alanı: yüzme havuzu, fitness, sauna ve Türk hamamı."),
+]
+
+
+def dis_detaylar():
+    h, ara, y0 = 36.5, 3.6, 33
+    s = baslik(0, "MİA Park Ocean", "Proje Detayları")
+    for i, (ad, konum, t, d) in enumerate(DETAY):
+        y = y0 + i * (h + ara)
+        s += (foto(X(0, 12), y, 62, h, ad, konum)
+              + f'<div class="a" style="left:{X(0, 79)}mm;top:{y}mm;width:{PANEL - 91}mm;height:{h}mm;display:flex;flex-direction:column;justify-content:center">'
+                f'<div style="width:7mm;height:.5mm;background:{AQUA};margin-bottom:2.2mm"></div>'
+                f'<div style="font-size:9.6pt;font-weight:700;line-height:1.2;color:{PETROL}">{t}</div>'
+                f'<div style="margin-top:1.6mm;font-size:7.6pt;font-weight:400;line-height:1.45;color:#29505f">{d}</div></div>')
+    return s
 
 
 def dis_yasam():
@@ -164,7 +172,11 @@ def dis_kapak():
     w = KIRIM[2] - x
     lw = 80
     lh = lw * b.LOGO_ORAN
-    yok = "".join(f'<span class="tek" style="display:flex;align-items:center;gap:1.4mm">{eski.tik(3.8, AQUA, DERIN)}{t}</span>' for t in ("Banka yok", "Faiz yok", "Kefil yok", "Ara ödeme yok"))
+    ozel = [("bloklar", "4 Blok", "Zemin + 7 Kat"), ("anahtar", "1+0 · 1+1 · 2+1", "Bahçeli Dubleks"), ("agac", "Peyzajlı Avlu", "Yaşam Alanları")]
+    oz = "".join(f'<div style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center">'
+                 f'<div style="width:13mm;height:13mm;border-radius:50%;border:.3mm solid rgba(146,209,223,.8);display:flex;align-items:center;justify-content:center">{ikon(ik, 7, "#fff", 1.4)}</div>'
+                 f'<div class="tek" style="margin-top:2.4mm;font-size:10pt;font-weight:700;color:#fff">{a}</div>'
+                 f'<div class="tek" style="margin-top:.6mm;font-size:8pt;font-weight:500;color:{AQUA}">{bb}</div></div>' for ik, a, bb in ozel)
     return (f'<div class="a" style="left:{x}mm;top:0;width:{w}mm;height:{YUK}mm;overflow:hidden;background:{DERIN}">'
             f'<img src="{kay("kapak.jpg")}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%">'
             f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,{KREM} 0,rgba(242,249,251,.97) 29%,rgba(242,249,251,.55) 34.5%,rgba(242,249,251,0) 40%,'
@@ -172,17 +184,13 @@ def dis_kapak():
             f'<img class="a" src="{LOGO}" style="left:{x + (w - lw) / 2}mm;top:14mm;width:{lw}mm">'
             f'<div class="a tek" style="left:{x}mm;top:{20 + lh}mm;width:{w}mm;text-align:center;font-size:9pt;font-weight:700;letter-spacing:.3em;padding-left:.3em;color:{PETROL}">'
             f'İZMİT\'İN YENİ YAŞAM MERKEZİ</div>'
-            f'<div class="a" style="left:{x}mm;top:197mm;width:{w}mm;text-align:center;color:#fff">'
-            f'<div class="ust tek" style="font-size:6.8pt;color:{AQUA};padding-left:.3em">4 Blok · Zemin + 7 Kat · 1+0 · 1+1 · 2+1</div>'
-            f'<div class="tek" style="margin-top:3mm;font-size:24pt;font-weight:700;letter-spacing:.02em;line-height:1">60 AY SABİT TAKSİT</div>'
-            f'<div class="tek" style="margin-top:2.6mm;font-size:11pt;font-weight:600">699.000 TL\'den başlayan peşinat</div>'
-            f'<div style="margin-top:3.6mm;display:flex;justify-content:center;gap:3.4mm;font-size:7.4pt;font-weight:600">{yok}</div>'
-            f'<div style="margin:4mm auto 0;width:26mm;height:.4mm;background:{METAL}"></div>'
-            f'<div style="margin-top:3.6mm;display:flex;align-items:center;justify-content:center;gap:2.4mm">{ikon("tel", 5.6, "#fff", 2)}'
-            f'<span class="tek" style="font-size:18pt;font-weight:700;letter-spacing:.03em">444 10 58</span></div></div>'
-            f'<div class="a" style="left:{x}mm;top:249.5mm;width:{w}mm;display:flex;justify-content:center;align-items:center;gap:2.6mm">'
-            f'<span class="tek" style="font-size:5.4pt;font-weight:700;letter-spacing:.2em;color:{AQUA}">MÜTEAHHİT</span>'
-            f'<img src="{TILDA_BEYAZ}" style="height:7mm"></div>')
+            f'<div class="a" style="left:{x + 9}mm;top:201mm;width:{w - 18}mm;display:flex">{oz}</div>'
+            f'<div class="a" style="left:{x + (w - 26) / 2}mm;top:231mm;width:26mm;height:.4mm;background:{METAL}"></div>'
+            f'<div class="a" style="left:{x}mm;top:235mm;width:{w}mm;display:flex;align-items:center;justify-content:center;gap:2.4mm;color:#fff">{ikon("tel", 5.2, "#fff", 2)}'
+            f'<span class="tek" style="font-size:17pt;font-weight:700;letter-spacing:.03em">444 10 58</span></div>'
+            f'<div class="a" style="left:{x}mm;top:248.5mm;width:{w}mm;display:flex;justify-content:center;align-items:center;gap:2.6mm">'
+            f'<span class="tek" style="font-size:5.6pt;font-weight:700;letter-spacing:.2em;color:{AQUA}">MÜTEAHHİT</span>'
+            f'<img src="{TILDA_BEYAZ}" style="height:8mm"></div>')
 
 
 YAKIN = [("yol", "D-100 Karayolu", "1 dk"), ("dalga", "İzmit Sahili", "2 dk"), ("canta", "41 Burda · Outlet", "2 dk"), ("bina", "Şehir Merkezi", "5 dk"),
@@ -271,14 +279,21 @@ def dis_lokasyon():
 
 
 # ---------------------------------------------------------------- İÇ YÜZ ----
-# Dört panel boyunca tek fotoğraf; üzerinde çizgiyle bağlanan yuvarlak fotoğraflı açıklamalar (filmdeki işaretler gibi).
+# Dört panel boyunca tek fotoğraf. Üzerinde: her daire tipi için kat planı + iç mekân fotoğrafları olan kartlar ve
+# çizgiyle bağlanan yuvarlak fotoğraflı açıklamalar (filmdeki işaretler gibi). Fiyat bilgisi yok.
 # kart = (sol, üst) sayfa mm; hedef = çizginin indiği nokta. Konumlar geneldir (belirli bir daireyi göstermez).
+BW = 122
+BIRIM = [
+    dict(tip="1+0", ad="DAİRE", m2=("23", "28"), plan=["plan-1-0-m.png"], foto=["c-1-0a.jpg", "c-1-0b.jpg"], kart=(9, 9), yon="sol", hedef=(190, 131),
+         maddeler=[("koltuk", "Yaşam alanı"), ("mutfak", "Amerikan mutfak"), ("banyo", "Banyo"), ("balkon", "Balkon")]),
+    dict(tip="2+1", ad="BAHÇE DUBLEKS", m2=("75", "100"), plan=["plan-2-1-alt-m.png", "plan-2-1-ust-m.png"], foto=["c-2-1a.jpg", "c-2-1b.jpg"], kart=(9, 103), yon="sol", hedef=(181, 195),
+         maddeler=[("koltuk", "Salon"), ("yatak", "Yatak odası"), ("yatak", "Çocuk odası"), ("mutfak", "Amerikan mutfak"), ("banyo", "Banyo"), ("filiz", "Geniş bahçe")]),
+    dict(tip="1+1", ad="DAİRE", m2=("36", "50"), plan=["plan-1-1-m.png"], foto=["c-1-1a.jpg", "c-1-1b.jpg"], kart=(GEN - 9 - BW, 9), yon="sag", hedef=(426, 131),
+         maddeler=[("koltuk", "Salon"), ("yatak", "Yatak odası"), ("mutfak", "Amerikan mutfak"), ("banyo", "Banyo"), ("balkon", "Balkon")]),
+]
 KART_W, KART_H = 121, 44
 YAN = [
-    dict(ad="1+0 Daire", m2=("23", "28"), yazi="Yaşam alanı · Amerikan mutfak<br>Banyo · Balkon", foto="c-1-0.jpg", kart=(9, 38), yon="sol", hedef=(190, 131)),
-    dict(ad="2+1 Bahçe Dubleks", m2=("75", "100"), yazi="Salon · Yatak odası · Çocuk odası<br>Amerikan mutfak · Geniş bahçe", foto="c-2-1.jpg", kart=(9, 150), yon="sol", hedef=(181, 195)),
-    dict(ad="1+1 Daire", m2=("36", "50"), yazi="Salon · Yatak odası<br>Amerikan mutfak · Banyo · Balkon", foto="c-1-1.jpg", kart=(GEN - 9 - KART_W, 38), yon="sag", hedef=(426, 131)),
-    dict(ad="Kapalı Havuz ve Wellness", m2=None, yazi="Yarı olimpik kapalı yüzme havuzu,<br>fitness salonu, sauna ve Türk hamamı", foto="c-havuz.jpg", kart=(GEN - 9 - KART_W, 150), yon="sag", hedef=(436, 195)),
+    dict(ad="Kapalı Havuz ve Wellness", yazi="Yarı olimpik kapalı yüzme havuzu,<br>fitness salonu, sauna ve Türk hamamı", foto="c-havuz.jpg", kart=(GEN - 9 - KART_W, 150), yon="sag", hedef=(436, 195)),
 ]
 GOK = [  # gökyüzündeki küçük yuvarlaklar: merkez x, hedef (x, y)
     dict(ad="Peyzajlı Avlu ve Yürüyüş Yolları", foto="c-yol.jpg", x=222, hedef=(295, 164)),
@@ -297,26 +312,55 @@ def _cizgi(noktalar):
             f'<polyline points="{p}" fill="none" stroke="#fff" stroke-width=".45" stroke-linecap="round" stroke-linejoin="round"/>')
 
 
+def _yuvarlak(cx, cy, d, ad):
+    return (f'<div class="a" style="left:{cx - d / 2 - 1.1}mm;top:{cy - d / 2 - 1.1}mm;width:{d + 2.2}mm;height:{d + 2.2}mm;border-radius:50%;background:#fff;box-shadow:0 1.2mm 4mm rgba(4,40,58,.4)"></div>'
+            f'<div class="a" style="left:{cx - d / 2}mm;top:{cy - d / 2}mm;width:{d}mm;height:{d}mm;border-radius:50%;overflow:hidden">'
+            f'<img src="{kay(ad)}" style="width:100%;height:100%;object-fit:cover;display:block"></div>')
+
+
+def birim_karti(c):
+    """Daire tipi kartı: başlık + m², kat planı, oda listesi; alt kenarda iki yuvarlak iç mekân fotoğrafı."""
+    kx, ky = c["kart"]
+    cift = len(c["plan"]) == 2
+    ph = 38 if cift else 46
+    kh = 19 + ph + (7 if cift else 3)
+    s = (f'<div class="a" style="left:{kx}mm;top:{ky}mm;width:{BW}mm;height:{kh}mm;border-radius:5mm;background:rgba(255,255,255,.96);box-shadow:0 1.6mm 5mm rgba(4,40,58,.35)"></div>'
+         f'<div class="a" style="left:{kx + 5}mm;top:{ky + 4.6}mm;width:{BW - 10}mm;display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:2mm;border-bottom:.3mm solid {AQUA}">'
+         f'<div style="display:flex;align-items:baseline;gap:2.2mm"><span class="fr tek" style="font-size:21pt;line-height:.9;color:{PETROL}">{c["tip"]}</span>'
+         f'<span class="tek" style="font-size:8.4pt;font-weight:700;letter-spacing:.16em;color:{PETROL}">{c["ad"]}</span></div>' + m2_cip(*c["m2"]) + '</div>')
+    if cift:
+        for i, (ad, et) in enumerate(zip(c["plan"], ("ALT KAT", "ÜST KAT"))):
+            s += (plan(kx + 3 + i * 39, ky + 18.5, ph, ph, ad)
+                  + f'<div class="a tek" style="left:{kx + 3 + i * 39}mm;top:{ky + 18.5 + ph + .6}mm;width:{ph}mm;text-align:center;font-size:6pt;font-weight:700;letter-spacing:.2em;color:{OKYANUS}">{et}</div>')
+        s += liste(kx + 84, ky + 19.5, c["maddeler"], 5.3, 7.4)
+    else:
+        s += plan(kx + 3, ky + 18.5, 69, ph, c["plan"][0]) + liste(kx + 77, ky + 22, c["maddeler"], 5.8, 7.8)
+    d = 29
+    s += _yuvarlak(kx + 85, ky + kh + 5, d, c["foto"][0]) + _yuvarlak(kx + 111, ky + kh + 5, d, c["foto"][1])
+    bas = (kx + BW - .5, ky + kh * .55) if c["yon"] == "sol" else (kx + .5, ky + kh * .55)
+    return s, _cizgi([bas, c["hedef"]]), _nokta(*c["hedef"])
+
+
 def ic_yuz():
     orta = GEN / 2
     lw = 58
-    lh = lw * 3288 / 4764
     cizgi, kart, nokta = "", "", ""
+    for c in BIRIM:
+        k, cz, n = birim_karti(c)
+        kart, cizgi, nokta = kart + k, cizgi + cz, nokta + n
     for c in YAN:
         kx, ky = c["kart"]
         sol = c["yon"] == "sol"
-        d = KART_H - 4                                           # yuvarlak fotoğrafın çapı
+        d = KART_H - 4
         fx = kx + 2 if sol else kx + KART_W - 2 - d
         tx = kx + KART_H + 3 if sol else kx + 9
-        tw = KART_W - KART_H - 12
-        m2 = (f'<div style="margin-top:2mm">{m2_cip(*c["m2"])}</div>' if c["m2"] else "")
-        kart += (f'<div class="a" style="left:{kx}mm;top:{ky}mm;width:{KART_W}mm;height:{KART_H}mm;border-radius:{KART_H / 2}mm;background:rgba(255,255,255,.95);'
+        kart += (f'<div class="a" style="left:{kx}mm;top:{ky}mm;width:{KART_W}mm;height:{KART_H}mm;border-radius:{KART_H / 2}mm;background:rgba(255,255,255,.96);'
                  f'box-shadow:0 1.6mm 5mm rgba(4,40,58,.35)"></div>'
-                 f'<div class="a" style="left:{fx}mm;top:{ky + 2}mm;width:{d}mm;height:{d}mm;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 0 .3mm {AQUA}">'
+                 f'<div class="a" style="left:{fx}mm;top:{ky + 2}mm;width:{d}mm;height:{d}mm;border-radius:50%;overflow:hidden">'
                  f'<img src="{kay(c["foto"])}" style="width:100%;height:100%;object-fit:cover;display:block"></div>'
-                 f'<div class="a" style="left:{tx}mm;top:{ky}mm;width:{tw}mm;height:{KART_H}mm;display:flex;flex-direction:column;justify-content:center">'
-                 f'<div class="fr tek" style="font-size:{15 if len(c["ad"]) < 18 else 12.4}pt;line-height:1.1;color:{PETROL}">{c["ad"]}</div>{m2}'
-                 f'<div class="tek" style="margin-top:2mm;font-size:7.4pt;font-weight:600;line-height:1.5;color:#29505f">{c["yazi"]}</div></div>')
+                 f'<div class="a" style="left:{tx}mm;top:{ky}mm;width:{KART_W - KART_H - 12}mm;height:{KART_H}mm;display:flex;flex-direction:column;justify-content:center">'
+                 f'<div class="fr tek" style="font-size:13pt;line-height:1.1;color:{PETROL}">{c["ad"]}</div>'
+                 f'<div class="tek" style="margin-top:2.2mm;font-size:8pt;font-weight:600;line-height:1.5;color:#29505f">{c["yazi"]}</div></div>')
         bas = (kx + KART_W - 1, ky + KART_H / 2 + 8) if sol else (kx + 1, ky + KART_H / 2 + 8)
         cizgi += _cizgi([bas, c["hedef"]])
         nokta += _nokta(*c["hedef"])
@@ -324,11 +368,9 @@ def ic_yuz():
         d, cy = 34, 31
         x = c["x"]
         ew = 66 if len(c["ad"]) > 20 else 34
-        kart += (f'<div class="a" style="left:{x - d / 2 - 1.2}mm;top:{cy - d / 2 - 1.2}mm;width:{d + 2.4}mm;height:{d + 2.4}mm;border-radius:50%;background:#fff;box-shadow:0 1.6mm 5mm rgba(4,40,58,.4)"></div>'
-                 f'<div class="a" style="left:{x - d / 2}mm;top:{cy - d / 2}mm;width:{d}mm;height:{d}mm;border-radius:50%;overflow:hidden">'
-                 f'<img src="{kay(c["foto"])}" style="width:100%;height:100%;object-fit:cover;display:block"></div>'
-                 f'<div class="a tek" style="left:{x - ew / 2}mm;top:{cy + d / 2 + 3.4}mm;width:{ew}mm;text-align:center;padding:1.6mm 0 1.4mm;border-radius:99mm;background:rgba(255,255,255,.95);'
-                 f'font-size:8.6pt;font-weight:700;color:{PETROL};box-shadow:0 1mm 3mm rgba(4,40,58,.3)">{c["ad"]}</div>')
+        kart += (_yuvarlak(x, cy, d, c["foto"])
+                 + f'<div class="a tek" style="left:{x - ew / 2}mm;top:{cy + d / 2 + 3.4}mm;width:{ew}mm;text-align:center;padding:1.6mm 0 1.4mm;border-radius:99mm;background:rgba(255,255,255,.96);'
+                   f'font-size:8.6pt;font-weight:700;color:{PETROL};box-shadow:0 1mm 3mm rgba(4,40,58,.3)">{c["ad"]}</div>')
         hx, hy = c["hedef"]
         y1, y2 = cy + d / 2 + 10.4, cy + d / 2 + 19
         cizgi += _cizgi([(x, y1), (x, y2), (hx, y2), (hx, hy)])
@@ -338,20 +380,23 @@ def ic_yuz():
     bant = ""
     for i, (ik, a, bb) in enumerate(olanak):
         cx = TASMA + (i + .5) * PANEL / 2
-        bant += (f'<div class="a" style="left:{cx - 36}mm;top:{YUK - 21.5}mm;width:72mm;display:flex;align-items:center;justify-content:center;gap:2.8mm;color:#fff">{ikon(ik, 8.4, "#fff", 1.3)}'
-                 f'<div style="line-height:1.22"><div class="tek" style="font-size:9.6pt;font-weight:700">{a}</div>'
-                 f'<div class="tek" style="font-size:{7 if i == 0 else 8.6}pt;font-weight:{500 if i == 0 else 600};opacity:{.85 if i == 0 else 1}">{bb}</div></div></div>')
+        bant += (f'<div class="a" style="left:{cx - 37}mm;top:{YUK - 26.5}mm;width:74mm;display:flex;align-items:center;justify-content:center;gap:3.4mm;color:#fff">{ikon(ik, 11.5, "#fff", 1.25)}'
+                 f'<div style="line-height:1.2"><div class="tek" style="font-size:12.5pt;font-weight:700">{a}</div>'
+                 f'<div class="tek" style="font-size:{9 if i == 0 else 11.5}pt;font-weight:{500 if i == 0 else 600};opacity:{.9 if i == 0 else 1}">{bb}</div></div></div>')
     px = X(3)
-    bant += (f'<div class="a" style="left:{px}mm;top:{YUK - 23.5}mm;width:{PANEL}mm;text-align:center;color:#fff">'
-             f'<div style="display:flex;align-items:center;justify-content:center;gap:2.2mm">{ikon("tel", 5, AQUA, 2)}'
-             f'<span class="tek" style="font-size:16pt;font-weight:700;letter-spacing:.03em">444 10 58</span>'
-             f'<span style="width:.25mm;height:5mm;background:rgba(146,209,223,.6);margin:0 1.6mm"></span>'
-             f'<span class="tek" style="font-size:8.6pt;font-weight:600;color:{AQUA}">miaparkocean.com</span></div>'
-             f'<div class="tek" style="margin-top:1.8mm;font-size:5.6pt;font-weight:500;color:rgba(255,255,255,.8)">Görseller ve konum işaretleri temsilidir; nihai projede farklılıklar olabilir.</div></div>')
+    bant += (f'<div class="a" style="left:{px + 6}mm;top:{YUK - 27}mm;width:{PANEL - 12}mm;display:flex;align-items:center;justify-content:center;gap:5mm;color:#fff">'
+             f'<div style="text-align:center"><div class="tek" style="font-size:5.6pt;font-weight:700;letter-spacing:.2em;color:{AQUA};margin-bottom:1.2mm">MÜTEAHHİT</div>'
+             f'<img src="{TILDA_BEYAZ}" style="display:block;height:9.5mm"></div>'
+             f'<span style="width:.25mm;height:12mm;background:rgba(146,209,223,.55)"></span>'
+             f'<div><div style="display:flex;align-items:center;gap:2mm">{ikon("tel", 5.2, AQUA, 2)}'
+             f'<span class="tek" style="font-size:17pt;font-weight:700;letter-spacing:.03em;line-height:1">444 10 58</span></div>'
+             f'<div class="tek" style="margin-top:1.4mm;font-size:9pt;font-weight:600;color:{AQUA}">miaparkocean.com</div></div></div>'
+             f'<div class="a tek" style="left:{px}mm;top:{YUK - 10.4}mm;width:{PANEL}mm;text-align:center;font-size:5.6pt;font-weight:500;color:rgba(255,255,255,.8)">'
+             f'Görseller ve konum işaretleri temsilidir; nihai projede farklılıklar olabilir.</div>')
     return (f'<div class="a" style="left:0;top:0;width:{GEN}mm;height:{YUK}mm;overflow:hidden;background:{DERIN}">'
             f'<img src="{kay("panorama-baski.jpg")}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%">'
-            f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,40,58,.5) 0,rgba(4,40,58,.22) 14%,rgba(4,40,58,0) 30%,rgba(4,40,58,0) 84%,'
-            f'rgba(4,40,58,.8) 90%,rgba(4,40,58,.96) 95%,{DERIN} 100%)"></div></div>'
+            f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,40,58,.5) 0,rgba(4,40,58,.22) 14%,rgba(4,40,58,0) 30%,rgba(4,40,58,0) 81%,'
+            f'rgba(4,40,58,.86) 86.5%,rgba(4,40,58,.98) 90%,{DERIN} 100%)"></div></div>'
             f'<svg class="a" style="left:0;top:0;width:{GEN}mm;height:{YUK}mm" viewBox="0 0 {GEN} {YUK}">{cizgi}</svg>'
             + nokta + kart
             + f'<img class="a" src="{LOGO_BEYAZ}" style="left:{orta - lw / 2}mm;top:9mm;width:{lw}mm;filter:drop-shadow(0 .6mm 2mm rgba(4,40,58,.45))">'
@@ -364,9 +409,9 @@ def belge(kilavuz=False):
     if kilavuz:
         cizgi = "".join(f'<div class="kilavuz" style="left:{x}mm"></div>' for x in KIRIM) + '<div class="kilavuz-kirp"></div>'
         et = lambda adlar: "".join(f'<div class="etiket" style="left:{TASMA + i * PANEL + 2}mm">{a}</div>' for i, a in enumerate(adlar))
-        k1 = cizgi + et(["Daire Planları", "Yaşam Alanları", "ÖN KAPAK", "Lokasyon"])
+        k1 = cizgi + et(["Proje Detayları", "Yaşam Alanları", "ÖN KAPAK", "Lokasyon"])
         k2 = cizgi + et(["İÇ YÜZ · 1", "İÇ YÜZ · 2", "İÇ YÜZ · 3", "İÇ YÜZ · 4"])
-    dis = acik_zemin(0, 2) + acik_zemin(3, 4) + dis_planlar() + dis_yasam() + dis_lokasyon() + dalga(0) + dalga(1, True) + dalga(3) + dis_kapak()
+    dis = acik_zemin(0, 2) + acik_zemin(3, 4) + dis_detaylar() + dis_yasam() + dis_lokasyon() + dalga(0) + dalga(1, True) + dalga(3) + dis_kapak()
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
             f'<div class="sayfa" id="dis">{dis}{k1}</div><div class="sayfa" id="ic">{ic_yuz()}{k2}</div></body></html>')
 
@@ -448,9 +493,17 @@ def hazirla():
         (fk("04-avlu.jpg"), (PANEL - 24) / 112, "yasam-avlu.jpg", (.5, .62), PANEL - 24),
         (fk("25-sus-havuzu.jpg"), (PANEL - 24) / 52, "yasam-havuz.jpg", (.5, .62), PANEL - 24),
         (os.path.join(KAYNAK, "kapak-gunduz-4k.png"), kw / YUK, "kapak.jpg", (.5, .5), kw),
-        (ic("01-1plus0-salon.webp"), 1, "c-1-0.jpg", (.62, .5), 40),
-        (ic("05-1plus1-salon.webp"), 1, "c-1-1.jpg", (.6, .5), 40),
-        (ic("14-dubleks-bahcesi.webp"), 1, "c-2-1.jpg", (.62, .5), 40),
+        (fk("21-balkon-disaridan.jpg"), 62 / 36.5, "detay-balkon.jpg", (.5, .45), 62),
+        (fk("03-cephe.jpg"), 62 / 36.5, "detay-cephe.jpg", (.5, .3), 62),
+        (os.path.join(ROOT, "public", "images", "night-gate.webp"), 62 / 36.5, "detay-aydinlatma.jpg", (.5, .5), 62),
+        (ic("09-loft-salon.webp"), 62 / 36.5, "detay-ic-mekan.jpg", (.5, .5), 62),
+        (os.path.join(KAYNAK, "kapali-havuz.jpg"), 62 / 36.5, "detay-havuz.jpg", (.5, .5), 62),
+        (ic("01-1plus0-salon.webp"), 1, "c-1-0a.jpg", (.62, .5), 29),
+        (ic("03-1plus0-balkon.webp"), 1, "c-1-0b.jpg", (.7, .5), 29),
+        (ic("05-1plus1-salon.webp"), 1, "c-1-1a.jpg", (.6, .5), 29),
+        (ic("06-1plus1-yatak-odasi.webp"), 1, "c-1-1b.jpg", (.5, .5), 29),
+        (ic("11-dubleks-salon.webp"), 1, "c-2-1a.jpg", (.5, .5), 29),
+        (ic("14-dubleks-bahcesi.webp"), 1, "c-2-1b.jpg", (.62, .5), 29),
         (os.path.join(KAYNAK, "kapali-havuz.jpg"), 1, "c-havuz.jpg", (.45, .5), 40),
         (fk("26-yuruyus-yolu.jpg"), 1, "c-yol.jpg", (.5, .68), 34),
         (fk("25-sus-havuzu.jpg"), 1, "c-sus.jpg", (.5, .66), 34),
