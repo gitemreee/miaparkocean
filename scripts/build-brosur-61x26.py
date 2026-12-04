@@ -4,7 +4,7 @@
 (Ocean_Dis_Yuz_Yeni_Baski, 610×260 mm) marka kimliğine çekilmiş, yüksek çözünürlüklü yeniden kurulumu.
 
 Panel sırası ve içerik Canva'daki gibi:
-  DIŞ YÜZ (sayfa 1): Proje Detayları | Yaşam Alanları | ÖN KAPAK (gündüz) | Lokasyon (doğal renkli uydu)
+  DIŞ YÜZ (sayfa 1): Proje Detayları | Yaşam Alanları | ÖN KAPAK (gündüz) | Lokasyon (eğik hava görünümü, logo iğnesi)
   İÇ YÜZ  (sayfa 2): dört panel boyunca tek karşıdan fotoğraf (kapıda tabela); üzerinde çizgiyle bağlanan
                      kartlar: her daire tipi için kat planı + iç mekân fotoğrafları; kapalı havuz, avlu, süs havuzları
   Broşürde fiyat bilgisi yok (müşteri isteği).
@@ -195,86 +195,41 @@ def dis_kapak():
 
 YAKIN = [("yol", "D-100 Karayolu", "1 dk"), ("dalga", "İzmit Sahili", "2 dk"), ("canta", "41 Burda · Outlet", "2 dk"), ("bina", "Şehir Merkezi", "5 dk"),
          ("hastane", "Şehir Hastanesi", "5 dk"), ("araba", "TEM Otoyolu", "5 dk"), ("canta", "Symbol AVM", "7 dk"), ("okul", "Kocaeli Üniversitesi", "10 dk")]
-HARITA = dict(x=X(3, 12), y=36, w=PANEL - 24, h=112, z=14, m_mm=107.0, merkez=(40.7750, 29.9450))
-NOKTA = [  # haritadaki yerler: ad, enlem, boylam, etiketin tarafı
-    ("Şehir Merkezi", 40.77211, 29.95056, "sag"), ("Şehir Hastanesi", 40.78309, 29.96064, "sag"), ("Kocaeli Üniversitesi", 40.81874, 29.92291, "sag"),
-    ("Symbol AVM", 40.75787, 29.97956, "sag"), ("41 Burda AVM · İzmit Outlet", 40.75675, 29.94756, "sol"),
-]
-
-
-def _harita_k():
-    mpp = 156543.03392 * math.cos(math.radians(HARITA["merkez"][0])) / 2 ** HARITA["z"]
-    return HARITA["m_mm"] / mpp                              # mm başına karo pikseli
-
-
-def harita_uret(yol):
-    """Lokasyon paneli haritası: doğal renkli uydu görüntüsü (Sentinel-2), hafif canlandırılmış."""
-    from PIL import ImageEnhance
-    z, k = HARITA["z"], _harita_k()
-    w, h = round(HARITA["w"] * k), round(HARITA["h"] * k)
-    cx, cy = rd.mpx(*HARITA["merkez"], z)
-    x0, y0 = cx - w / 2, cy - h / 2
-    tx0, ty0, tx1, ty1 = int(x0 // 256), int(y0 // 256), int((x0 + w) // 256), int((y0 + h) // 256)
-    os.makedirs(rd.ONBELLEK, exist_ok=True)
-    isler = [(rd.UYDU.format(z=z, x=x, y=y), os.path.join(rd.ONBELLEK, f"{z}-{x}-{y}.jpg")) for x in range(tx0, tx1 + 1) for y in range(ty0, ty1 + 1)]
-    with ThreadPoolExecutor(12) as havuz:
-        list(havuz.map(lambda a: rd._indir(*a), isler))
-    im = Image.new("RGB", (w, h))
-    for x in range(tx0, tx1 + 1):
-        for y in range(ty0, ty1 + 1):
-            im.paste(Image.open(os.path.join(rd.ONBELLEK, f"{z}-{x}-{y}.jpg")).convert("RGB"), (round(x * 256 - x0), round(y * 256 - y0)))
-    im = im.resize((w * 2, h * 2), Image.LANCZOS)
-    im = ImageEnhance.Brightness(im).enhance(1.16)
-    im = ImageEnhance.Contrast(im).enhance(1.14)
-    im = ImageEnhance.Color(im).enhance(1.22)
-    im.filter(ImageFilter.UnsharpMask(1.4, 70, 2)).save(yol, quality=93)
-    return round(w * 2 / (HARITA["w"] / 25.4))
-
-
-def harita_konum(lat, lon):
-    """Enlem/boylam → harita kutusu içi mm."""
-    z, k = HARITA["z"], _harita_k()
-    px, py = rd.mpx(lat, lon, z)
-    cx, cy = rd.mpx(*HARITA["merkez"], z)
-    return HARITA["w"] / 2 + (px - cx) / k, HARITA["h"] / 2 + (py - cy) / k
+# Lokasyon görseli: müşterinin gönderdiği eğik hava görünümünden (İzmit Körfezi, doğudan batıya bakış) yazısız ve
+# yüksek çözünürlüklü olarak yeniden üretildi (kaynak/lokasyon-4k.png). Yer adları ve logo iğnesi burada eklenir.
+HARITA = dict(x=X(3, 12), y=36, w=PANEL - 24, h=100)
+LOK_PIN = (.552, .565)                                       # iğnenin ucu (görselin oranı olarak): müşterinin Canva'sındaki yer
+LOK_ETIKET = [("GÖLCÜK", .12, .61, 10, 700, ".2em"), ("İZMİT", .9, .61, 10, 700, ".2em"), ("İzmit Körfezi", .3, .4, 8, 600, ".22em")]
 
 
 def dis_lokasyon():
     hx, hy, hw, hh = HARITA["x"], HARITA["y"], HARITA["w"], HARITA["h"]
-    px, py = harita_konum(rd.LAT, rd.LON)
-    et = ""
-    for ad, la, lo, taraf in NOKTA:
-        x, y = harita_konum(la, lo)
-        yer = f"right:{hw - x + 2.6:.1f}mm" if taraf == "sol" else f"left:{x + 2.6:.1f}mm"
-        et += (f'<div class="a" style="left:{x - 1.3:.1f}mm;top:{y - 1.3:.1f}mm;width:2.6mm;height:2.6mm;border-radius:50%;background:#fff;border:.6mm solid {PETROL};'
-               f'box-shadow:0 .3mm 1mm rgba(0,0,0,.5)"></div>'
-               f'<div class="a tek" style="top:{y - 2.5:.1f}mm;{yer};padding:1mm 2mm .9mm;border-radius:1.4mm;background:rgba(255,255,255,.95);color:{PETROL};'
-               f'font-size:6.8pt;font-weight:700;box-shadow:0 .5mm 1.6mm rgba(0,0,0,.4)">{ad}</div>')
-    lg = 30
-    rw, rh = lg + 6, lg * b.LOGO_ORAN + 4.8
-    rozet = (f'<div class="a" style="left:{px - 2.6:.1f}mm;top:{py - 2.6:.1f}mm;width:5.2mm;height:5.2mm;border-radius:50%;background:{PETROL};border:1mm solid #fff;'
-             f'box-shadow:0 0 0 .7mm rgba(4,40,58,.55),0 .6mm 2mm rgba(0,0,0,.5)"></div>'
-             f'<div class="a" style="left:{px - rw - 7:.1f}mm;top:{py - rh / 2:.1f}mm">'
-             f'<div style="position:absolute;right:-1.9mm;top:{rh / 2 - 2.1:.1f}mm;width:4.2mm;height:4.2mm;background:#fff;transform:rotate(45deg);box-shadow:0 1mm 3mm rgba(0,0,0,.3)"></div>'
-             f'<div style="position:relative;padding:2.6mm 3mm 2.2mm;border-radius:2.6mm;background:#fff;box-shadow:0 1.4mm 4mm rgba(0,0,0,.45)">'
-             f'<img src="{LOGO}" style="display:block;width:{lg}mm"></div></div>')
+    px, py = LOK_PIN[0] * hw, LOK_PIN[1] * hh
+    et = "".join(f'<div class="a tek" style="left:{fx * hw - 25:.1f}mm;top:{fy * hh - 2.5:.1f}mm;width:50mm;text-align:center;font-size:{boy}pt;font-weight:{kal};'
+                 f'letter-spacing:{ara};padding-left:{ara};color:#fff;{"font-style:italic;" if kal < 700 else ""}'
+                 f'text-shadow:0 0 1.6mm rgba(4,40,58,.95),0 0 .7mm rgba(4,40,58,.95),0 .3mm 1mm rgba(0,0,0,.6)">{ad}</div>' for ad, fx, fy, boy, kal, ara in LOK_ETIKET)
+    R, H, lg = 19.0, 51.0, 28.0                               # iğne: yarıçap, yükseklik, içindeki logonun genişliği (mm)
+    yol = (f"M{R},{H} C{R * .5},{H * .74} 0,{H * .58} 0,{R} A{R},{R} 0 1 1 {2 * R},{R} C{2 * R},{H * .58} {R * 1.5},{H * .74} {R},{H} Z")
+    igne = (f'<svg class="a" style="left:{px - R - 2:.1f}mm;top:{py - H - 2:.1f}mm;width:{2 * R + 4}mm;height:{H + 6}mm;overflow:visible;filter:drop-shadow(0 1.4mm 2.4mm rgba(0,0,0,.5))" '
+            f'viewBox="-2 -2 {2 * R + 4} {H + 6}"><path d="{yol}" fill="#fff" stroke="{PETROL}" stroke-width="1.1" stroke-linejoin="round"/></svg>'
+            f'<img class="a" src="{LOGO}" style="left:{px - lg / 2:.1f}mm;top:{py - H + R - lg * b.LOGO_ORAN / 2 + .6:.1f}mm;width:{lg}mm">'
+            f'<div class="a" style="left:{px - 1.5:.1f}mm;top:{py - 1.1:.1f}mm;width:3mm;height:1.6mm;border-radius:50%;background:rgba(4,40,58,.45);filter:blur(.4mm)"></div>')
     harita = (f'<div class="a" style="left:{hx}mm;top:{hy}mm;width:{hw}mm;height:{hh}mm;border-radius:3mm;overflow:hidden;box-shadow:0 1.2mm 3.6mm rgba(4,40,58,.3)">'
-              f'<img src="{kay("harita.jpg")}" style="width:100%;height:100%;display:block">'
-              f'<div style="position:absolute;left:0;top:0;width:{hw}mm;height:{hh}mm">{et}{rozet}</div>'
-              f'<div class="tek" style="position:absolute;right:2mm;bottom:1.4mm;font-size:4.8pt;font-weight:600;color:#fff;text-shadow:0 0 1mm rgba(0,0,0,.9)">Uydu: Copernicus Sentinel-2 · EOX, CC BY 4.0</div></div>')
+              f'<img src="{kay("lokasyon.jpg")}" style="width:100%;height:100%;display:block;object-fit:cover">'
+              f'<div style="position:absolute;left:0;top:0;width:{hw}mm;height:{hh}mm">{et}{igne}</div></div>')
     kutu = "".join(f'<div style="display:flex;flex-direction:column;align-items:center;text-align:center">'
-                   f'<div style="width:11.5mm;height:11.5mm;border-radius:50%;background:#fff;border:.3mm solid {AQUA};display:flex;align-items:center;justify-content:center;'
-                   f'box-shadow:0 .6mm 1.8mm rgba(4,40,58,.14)">{ikon(ik, 6, PETROL, 1.5)}</div>'
-                   f'<div class="tek" style="margin-top:1.8mm;font-size:7pt;font-weight:600;color:#29505f">{ad}</div>'
-                   f'<div class="tek" style="margin-top:.4mm;font-size:10.5pt;font-weight:700;color:{PETROL}">{sure}</div></div>' for ik, ad, sure in YAKIN)
+                   f'<div style="width:12.5mm;height:12.5mm;border-radius:50%;background:#fff;border:.3mm solid {AQUA};display:flex;align-items:center;justify-content:center;'
+                   f'box-shadow:0 .6mm 1.8mm rgba(4,40,58,.14)">{ikon(ik, 6.6, PETROL, 1.5)}</div>'
+                   f'<div class="tek" style="margin-top:1.9mm;font-size:7.2pt;font-weight:600;color:#29505f">{ad}</div>'
+                   f'<div class="tek" style="margin-top:.4mm;font-size:11.5pt;font-weight:700;color:{PETROL}">{sure}</div></div>' for ik, ad, sure in YAKIN)
     return (baslik(3, "Konum", "Lokasyon")
             + f'<div class="a" style="right:{GEN - X(4) + 12}mm;top:13mm;text-align:right">'
               f'<div style="display:flex;align-items:center;justify-content:flex-end;gap:1.8mm">{ikon("tel", 4.6, PETROL, 2)}'
               f'<span class="tek" style="font-size:15pt;font-weight:700;color:{PETROL}">444 10 58</span></div>'
               f'<div class="tek" style="margin-top:1mm;font-size:8.4pt;font-weight:600;color:{OKYANUS}">www.miaparkocean.com</div></div>'
             + harita
-            + f'<div class="a" style="left:{X(3, 10)}mm;top:158mm;width:{PANEL - 20}mm;display:grid;grid-template-columns:repeat(4,1fr);row-gap:5.4mm">{kutu}</div>'
-            + f'<div class="a" style="left:{X(3, 12)}mm;top:219mm;width:{PANEL - 24}mm;text-align:center;font-size:6pt;font-weight:500;line-height:1.5;color:#52717e">'
+            + f'<div class="a" style="left:{X(3, 10)}mm;top:{hy + hh + 10}mm;width:{PANEL - 20}mm;display:grid;grid-template-columns:repeat(4,1fr);row-gap:6.4mm">{kutu}</div>'
+            + f'<div class="a" style="left:{X(3, 12)}mm;top:214mm;width:{PANEL - 24}mm;text-align:center;font-size:6pt;font-weight:500;line-height:1.5;color:#52717e">'
               f'Süreler yaklaşık araç mesafesidir. Broşürdeki görseller temsilidir; nihai projede farklılıklar olabilir.</div>')
 
 
@@ -519,7 +474,8 @@ def hazirla():
     for yol, oran, cikti, konum, mm in isler:
         w, h = kirp(yol, oran, cikti, konum, en_px=None if mm > 100 else 1200)
         rapor.append((cikti, os.path.relpath(yol, ROOT), round(w / (mm / 25.4))))
-    rapor.append(("harita.jpg", "Sentinel-2 karoları (doğal renk)", harita_uret(os.path.join(KAYNAK, "harita.jpg"))))
+    w, h = kirp(os.path.join(KAYNAK, "lokasyon-4k.png"), HARITA["w"] / HARITA["h"], "lokasyon.jpg", (.5, .5), marka=False)
+    rapor.append(("lokasyon.jpg", "baski/brosur-61x26/kaynak/lokasyon-4k.png", round(w / (HARITA["w"] / 25.4))))
     return rapor
 
 
