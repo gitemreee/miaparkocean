@@ -190,7 +190,6 @@ def dis_kapak():
             f'<div class="a" style="left:{x}mm;top:235mm;width:{w}mm;display:flex;align-items:center;justify-content:center;gap:2.4mm;color:#fff">{ikon("tel", 5.2, "#fff", 2)}'
             f'<span class="tek" style="font-size:17pt;font-weight:700;letter-spacing:.03em">444 10 58</span></div>'
             f'<div class="a" style="left:{x}mm;top:246.5mm;width:{w}mm;display:flex;justify-content:center;align-items:center;gap:3mm">'
-            f'<span class="tek" style="font-size:5.6pt;font-weight:700;letter-spacing:.2em;color:{AQUA}">MÜTEAHHİT</span>'
             f'<img src="{TILDA_BEYAZ}" style="height:11mm"></div>')
 
 
@@ -241,9 +240,7 @@ def dis_lokasyon():
               f'<span class="tek" style="font-size:15pt;font-weight:700;color:{PETROL}">444 10 58</span></div>'
               f'<div class="tek" style="margin-top:1mm;font-size:8.4pt;font-weight:600;color:{OKYANUS}">www.miaparkocean.com</div></div>'
             + harita
-            + f'<div class="a" style="left:{X(3, 10)}mm;top:{hy + hh + 10}mm;width:{PANEL - 20}mm;display:grid;grid-template-columns:repeat(4,1fr);row-gap:6.4mm">{kutu}</div>'
-            + f'<div class="a" style="left:{X(3, 12)}mm;top:214mm;width:{PANEL - 24}mm;text-align:center;font-size:6pt;font-weight:500;line-height:1.5;color:#52717e">'
-              f'Süreler yaklaşık araç mesafesidir. Broşürdeki görseller temsilidir; nihai projede farklılıklar olabilir.</div>')
+            + f'<div class="a" style="left:{X(3, 10)}mm;top:{hy + hh + 12}mm;width:{PANEL - 20}mm;display:grid;grid-template-columns:repeat(4,1fr);row-gap:7.4mm">{kutu}</div>')
 
 
 # ---------------------------------------------------------------- İÇ YÜZ ----
@@ -356,15 +353,12 @@ def ic_yuz():
                  f'<div style="line-height:1.2"><div class="tek" style="font-size:12.5pt;font-weight:700">{a}</div>'
                  f'<div class="tek" style="font-size:{9 if i == 0 else 11.5}pt;font-weight:{500 if i == 0 else 600};opacity:{.9 if i == 0 else 1}">{bb}</div></div></div>')
     px = X(3)
-    bant += (f'<div class="a" style="left:{px + 6}mm;top:{YUK - 29}mm;width:{PANEL - 12}mm;display:flex;align-items:center;justify-content:center;gap:5mm;color:#fff">'
-             f'<div style="text-align:center"><div class="tek" style="font-size:5.6pt;font-weight:700;letter-spacing:.2em;color:{AQUA};margin-bottom:1.2mm">MÜTEAHHİT</div>'
-             f'<img src="{TILDA_BEYAZ}" style="display:block;height:12.5mm"></div>'
+    bant += (f'<div class="a" style="left:{px + 6}mm;top:{YUK - 27.5}mm;width:{PANEL - 12}mm;display:flex;align-items:center;justify-content:center;gap:5mm;color:#fff">'
+             f'<img src="{TILDA_BEYAZ}" style="display:block;height:12.5mm">'
              f'<span style="width:.25mm;height:14mm;background:rgba(146,209,223,.55)"></span>'
              f'<div><div style="display:flex;align-items:center;gap:2mm">{ikon("tel", 5.2, AQUA, 2)}'
              f'<span class="tek" style="font-size:17pt;font-weight:700;letter-spacing:.03em;line-height:1">444 10 58</span></div>'
-             f'<div class="tek" style="margin-top:1.4mm;font-size:9pt;font-weight:600;color:{AQUA}">miaparkocean.com</div></div></div>'
-             f'<div class="a tek" style="left:{px}mm;top:{YUK - 10.4}mm;width:{PANEL}mm;text-align:center;font-size:5.6pt;font-weight:500;color:rgba(255,255,255,.8)">'
-             f'Görseller ve konum işaretleri temsilidir; nihai projede farklılıklar olabilir.</div>')
+             f'<div class="tek" style="margin-top:1.4mm;font-size:9pt;font-weight:600;color:{AQUA}">miaparkocean.com</div></div></div>')
     return (f'<div class="a" style="left:0;top:0;width:{GEN}mm;height:{YUK}mm;overflow:hidden;background:{DERIN}">'
             f'<img src="{kay("panorama-baski.jpg")}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%">'
             f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,40,58,.5) 0,rgba(4,40,58,.22) 14%,rgba(4,40,58,0) 30%,rgba(4,40,58,0) 81%,'
