@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-4 panelli broşür, 61×26 cm (her panel 152,5×260 mm), çift yüz: müşterinin Canva tasarımının
+4 panelli broşür, 60×26 cm (her panel 150×260 mm), çift yüz: müşterinin Canva tasarımının
 (Ocean_Dis_Yuz_Yeni_Baski, 610×260 mm) marka kimliğine çekilmiş, yüksek çözünürlüklü yeniden kurulumu.
 
 Panel sırası ve içerik Canva'daki gibi:
@@ -9,11 +9,11 @@ Panel sırası ve içerik Canva'daki gibi:
                      kartlar: her daire tipi için kat planı + iç mekân fotoğrafları; kapalı havuz, avlu, süs havuzları
   Broşürde fiyat bilgisi yok (müşteri isteği).
 
-Baskı PDF'i: 616×266 mm (her kenarda 3 mm taşma). Kırımlar taşmalı sayfada x = 155,5 / 308 / 460,5 mm.
+Baskı PDF'i: 606×266 mm (her kenarda 3 mm taşma). Kırımlar taşmalı sayfada x = 153 / 303 / 453 mm.
 Renkler: petrol paleti (altın, düz turkuaz, pembe yok). Yazılar: Fraunces + Manrope. Logo: asıl metalik logo
 (açık zeminde) ve markanın beyaz vektör logosu (koyu zeminde). Dalga: public/brand/wave.png.
 
-    SSL_CERT_FILE=/root/.ccr/ca-bundle.crt python3.13 scripts/build-brosur-61x26.py
+    SSL_CERT_FILE=/root/.ccr/ca-bundle.crt python3.13 scripts/build-brosur-60x26.py
 """
 
 import importlib.util
@@ -34,7 +34,7 @@ spec.loader.exec_module(b)
 rd, eski = b.rd, b.eski
 
 ROOT = b.ROOT
-OUT = os.path.join(ROOT, "baski", "brosur-61x26")
+OUT = os.path.join(ROOT, "baski", "brosur-60x26")
 KAYNAK = os.path.join(OUT, "kaynak")
 K80 = b.KAYNAK
 DERIN, PETROL, OKYANUS, AQUA, BUZ, KREM = b.DERIN, b.PETROL, b.OKYANUS, b.AQUA, b.BUZ, b.KREM
@@ -45,8 +45,8 @@ TILDA_BEYAZ = "file://" + os.path.join(ROOT, "public", "brand", "logo-tilda-beya
 DALGA = b.DALGA
 DALGA_ORAN = 446 / 2332
 
-TASMA, PANEL, BOY, N = 3, 152.5, 260, 4
-GEN = N * PANEL + 2 * TASMA          # 616
+TASMA, PANEL, BOY, N = 3, 150, 260, 4
+GEN = N * PANEL + 2 * TASMA          # 606
 YUK = BOY + 2 * TASMA                # 266
 KIRIM = [TASMA + i * PANEL for i in (1, 2, 3)]
 X = lambda panel, x=0.0: TASMA + panel * PANEL + x
@@ -255,20 +255,20 @@ def dis_lokasyon():
 # kart = (sol, üst) sayfa mm; hedef = çizginin indiği nokta. Konumlar geneldir (belirli bir daireyi göstermez).
 BW = 122
 BIRIM = [
-    dict(tip="1+0", ad="DAİRE", m2=("23", "28"), plan=["plan-1-0-m.png"], foto=["f-1-0a.jpg", "f-1-0b.jpg"], kart=(9, 8), yon="sol", hedef=(190, 131),
+    dict(tip="1+0", ad="DAİRE", m2=("23", "28"), plan=["plan-1-0-m.png"], foto=["f-1-0a.jpg", "f-1-0b.jpg"], kart=(9, 8), yon="sol", hedef=(185, 131),
          maddeler=[("koltuk", "Yaşam alanı"), ("mutfak", "Amerikan mutfak"), ("banyo", "Banyo"), ("balkon", "Balkon")]),
-    dict(tip="2+1", ad="BAHÇE DUBLEKS", m2=("75", "100"), plan=[], gorsel="2-1-kesit.jpg", foto=["f-2-1.jpg"], kart=(9, 118), yon="sol", hedef=(153, 192.5),
+    dict(tip="2+1", ad="BAHÇE DUBLEKS", m2=("75", "100"), plan=[], gorsel="2-1-kesit.jpg", foto=["f-2-1.jpg"], kart=(9, 118), yon="sol", hedef=(148, 192.5),
          maddeler=[("koltuk", "Salon"), ("yatak", "Yatak odası"), ("yatak", "Çocuk odası"), ("mutfak", "Amerikan mutfak"), ("banyo", "Banyo"), ("filiz", "Geniş bahçe")]),
-    dict(tip="1+1", ad="DAİRE", m2=("36", "50"), plan=["plan-1-1-m.png"], foto=["f-1-1a.jpg", "f-1-1b.jpg"], kart=(GEN - 9 - BW, 8), yon="sag", hedef=(426, 131),
+    dict(tip="1+1", ad="DAİRE", m2=("36", "50"), plan=["plan-1-1-m.png"], foto=["f-1-1a.jpg", "f-1-1b.jpg"], kart=(GEN - 9 - BW, 8), yon="sag", hedef=(421, 131),
          maddeler=[("koltuk", "Salon"), ("yatak", "Yatak odası"), ("mutfak", "Amerikan mutfak"), ("banyo", "Banyo"), ("balkon", "Balkon")]),
 ]
-KART_W, KART_H = 136, 54
+KART_W, KART_H = 130, 54
 YAN = [
-    dict(ad="Kapalı Havuz ve Wellness", yazi="Yarı olimpik kapalı yüzme havuzu,<br>fitness, sauna ve Türk hamamı", foto="c-havuz.jpg", kart=(GEN - 9 - KART_W, 142), yon="sag", hedef=(436, 195)),
+    dict(ad="Kapalı Havuz ve Wellness", yazi="Yarı olimpik kapalı yüzme<br>havuzu, fitness, sauna<br>ve Türk hamamı", foto="c-havuz.jpg", kart=(GEN - 9 - KART_W, 142), yon="sag", hedef=(431, 195)),
 ]
 GOK = [  # gökyüzündeki küçük yuvarlaklar: merkez x, hedef (x, y)
-    dict(ad="Peyzajlı Avlu ve Yürüyüş Yolları", foto="c-yol.jpg", x=222, hedef=(295, 164)),
-    dict(ad="Süs Havuzları", foto="c-sus.jpg", x=GEN - 222, hedef=(321, 177)),
+    dict(ad="Peyzajlı Avlu ve Yürüyüş Yolları", foto="c-yol.jpg", x=220, hedef=(290, 164)),
+    dict(ad="Süs Havuzları", foto="c-sus.jpg", x=GEN - 220, hedef=(316, 177)),
 ]
 
 
@@ -335,8 +335,8 @@ def ic_yuz():
                  f'<div class="a" style="left:{fx}mm;top:{ky + 2}mm;width:{d}mm;height:{d}mm;border-radius:50%;overflow:hidden">'
                  f'<img src="{kay(c["foto"])}" style="width:100%;height:100%;object-fit:cover;display:block"></div>'
                  f'<div class="a" style="left:{tx}mm;top:{ky}mm;width:{KART_W - KART_H - 12}mm;height:{KART_H}mm;display:flex;flex-direction:column;justify-content:center">'
-                 f'<div class="fr tek" style="font-size:14.6pt;line-height:1.1;color:{PETROL}">{c["ad"]}</div>'
-                 f'<div class="tek" style="margin-top:2.6mm;font-size:11.6pt;font-weight:600;line-height:1.45;color:#1f4553">{c["yazi"]}</div></div>')
+                 f'<div class="fr tek" style="font-size:14pt;line-height:1.1;color:{PETROL}">{c["ad"]}</div>'
+                 f'<div class="tek" style="margin-top:2.2mm;font-size:11.6pt;font-weight:600;line-height:1.36;color:#1f4553">{c["yazi"]}</div></div>')
         bas = (kx + KART_W - 1, ky + KART_H / 2 + 8) if sol else (kx + 1, ky + KART_H / 2 + 8)
         cizgi += _cizgi([bas, c["hedef"]])
         nokta += _nokta(*c["hedef"])
@@ -420,7 +420,7 @@ def kirp(yol, oran, cikti, konum=(.5, .5), marka=True, keskin=True, en_px=None):
         im = markaya_cek_serit(im)
     if keskin:
         im = im.filter(ImageFilter.UnsharpMask(1.0, 40, 2))
-    im.save(os.path.join(KAYNAK, cikti), quality=94, subsampling=0)
+    im.save(os.path.join(KAYNAK, cikti), quality=98, subsampling=0)
     return im.size
 
 
@@ -458,6 +458,21 @@ def panorama_birlestir(sol_yol, sag_yol):
     Image.fromarray(cikti).save(os.path.join(KAYNAK, "panorama-7k.jpg"), quality=95, subsampling=0)
 
 
+AYDINLAT = {"yasam-teras.jpg": .66}                          # gece çekimi; baskıda (nokta kazancıyla) koyu çıkmasın
+
+
+def aydinlat(yol, gama):
+    """Gölgeleri ve orta tonları açar (gama < 1), parlak ışıkları patlatmaz; renk doygunluğunu hafifçe geri verir."""
+    from PIL import ImageEnhance
+    im = Image.open(yol).convert("RGB")
+    a = np.asarray(im, np.float32) / 255
+    parlak = a.max(axis=2, keepdims=True)
+    yeni = np.power(parlak, gama) * .94 + parlak * .06
+    a = a * (yeni / np.maximum(parlak, 1e-4))
+    im = Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8))
+    ImageEnhance.Color(im).enhance(1.06).save(yol, quality=98, subsampling=0)
+
+
 def hazirla():
     os.makedirs(KAYNAK, exist_ok=True)
     fk = lambda ad: os.path.join(ROOT, "film-source", "higgsfield-kare", ad)
@@ -489,26 +504,28 @@ def hazirla():
     rapor = []
     for yol, oran, cikti, konum, mm, *ek in isler:                # ek[0] = False: müşterinin fotoğrafı, renklerine dokunma
         w, h = kirp(yol, oran, cikti, konum, marka=not ek or ek[0], en_px=None if mm > 100 else 1200)
+        if cikti in AYDINLAT:
+            aydinlat(os.path.join(KAYNAK, cikti), AYDINLAT[cikti])
         rapor.append((cikti, os.path.relpath(yol, ROOT), round(w / (mm / 25.4))))
     w, h = kirp(os.path.join(KAYNAK, "lokasyon-4k.png"), HARITA["w"] / HARITA["h"], "lokasyon.jpg", (.5, .5), marka=False)
-    rapor.append(("lokasyon.jpg", "baski/brosur-61x26/kaynak/lokasyon-4k.png", round(w / (HARITA["w"] / 25.4))))
+    rapor.append(("lokasyon.jpg", "baski/brosur-60x26/kaynak/lokasyon-4k.png", round(w / (HARITA["w"] / 25.4))))
     return rapor
 
 
 def main():
     import sys
     os.makedirs(OUT, exist_ok=True)
-    if len(sys.argv) == 3:                                   # python3.13 build-brosur-61x26.py sol-4k.png sag-4k.png
+    if len(sys.argv) == 3:                                   # python3.13 build-brosur-60x26.py sol-4k.png sag-4k.png
         panorama_birlestir(sys.argv[1], sys.argv[2])
     rapor = hazirla()
     print("  Görsel çözünürlükleri (baskıdaki etkin dpi):")
     for c, k, d in rapor:
         print(f"    {c:22s} {d:4d} dpi  ← {k}")
-    g = tempfile.mkdtemp(prefix="brosur61-")
+    g = tempfile.mkdtemp(prefix="brosur60-")
     html, kil = os.path.join(g, "brosur.html"), os.path.join(g, "kilavuz.html")
     open(html, "w", encoding="utf-8").write(belge())
     open(kil, "w", encoding="utf-8").write(belge(kilavuz=True))
-    pdf = os.path.join(OUT, "mia-brosur-61x26-baski.pdf")
+    pdf = os.path.join(OUT, "mia-brosur-60x26-baski.pdf")
     png = {k: os.path.join(g, k + ".png") for k in ("ic", "dis", "ic-kilavuz", "dis-kilavuz")}
     js, jp = os.path.join(g, "render.cjs"), os.path.join(g, "is.json")
     open(js, "w").write(RENDER_JS)
