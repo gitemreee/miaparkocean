@@ -100,6 +100,14 @@ def acik_zemin(panel_bas, panel_son):
     return f'<div class="a" style="left:{sol}mm;top:0;width:{sag - sol}mm;height:{YUK}mm;background:linear-gradient(180deg,#fff 0,{KREM} 100%)"></div>'
 
 
+def alt_gradyan(panel_bas, panel_son, h=52):
+    """Açık panellerin altında aşağıdan yukarıya sönen petrol gradyanı (dalga görselinin yerine)."""
+    sol = 0 if panel_bas == 0 else X(panel_bas)
+    sag = GEN if panel_son == N else X(panel_son)
+    return (f'<div class="a" style="left:{sol}mm;top:{YUK - h}mm;width:{sag - sol}mm;height:{h}mm;background:linear-gradient(0deg,rgba(9,86,120,.92) 0,rgba(18,104,140,.74) 14%,'
+            f'rgba(26,116,150,.5) 30%,rgba(72,171,197,.3) 48%,rgba(146,209,223,.16) 66%,rgba(221,247,250,.06) 84%,rgba(221,247,250,0) 100%)"></div>')
+
+
 def dalga(panel, ayna=False):
     """Panelin altına markanın dalga görseli (taşmaya kadar)."""
     sol = 0 if panel == 0 else X(panel) - 4
@@ -349,20 +357,21 @@ def ic_yuz():
     bant = ""
     for i, (ik, a, bb) in enumerate(olanak):
         cx = TASMA + (i + .5) * PANEL / 2
-        bant += (f'<div class="a" style="left:{cx - 37}mm;top:{YUK - 26.5}mm;width:74mm;display:flex;align-items:center;justify-content:center;gap:3.4mm;color:#fff">{ikon(ik, 11.5, "#fff", 1.25)}'
-                 f'<div style="line-height:1.2"><div class="tek" style="font-size:12.5pt;font-weight:700">{a}</div>'
-                 f'<div class="tek" style="font-size:{9 if i == 0 else 11.5}pt;font-weight:{500 if i == 0 else 600};opacity:{.9 if i == 0 else 1}">{bb}</div></div></div>')
+        bant += (f'<div class="a" style="left:{cx - 38}mm;top:{YUK - 29}mm;width:76mm;display:flex;align-items:center;justify-content:center;gap:3.6mm;color:#fff;'
+                 f'text-shadow:0 .3mm 1.6mm rgba(2,24,36,.85);filter:drop-shadow(0 .3mm 1.2mm rgba(2,24,36,.55))">{ikon(ik, 13.5, "#fff", 1.5)}'
+                 f'<div style="line-height:1.18"><div class="tek" style="font-size:14.5pt;font-weight:700">{a}</div>'
+                 f'<div class="tek" style="font-size:{10 if i == 0 else 13}pt;font-weight:{600 if i == 0 else 700};opacity:{.92 if i == 0 else 1}">{bb}</div></div></div>')
     px = X(3)
-    bant += (f'<div class="a" style="left:{px + 6}mm;top:{YUK - 27.5}mm;width:{PANEL - 12}mm;display:flex;align-items:center;justify-content:center;gap:5mm;color:#fff">'
-             f'<img src="{TILDA_BEYAZ}" style="display:block;height:12.5mm">'
-             f'<span style="width:.25mm;height:14mm;background:rgba(146,209,223,.55)"></span>'
-             f'<div><div style="display:flex;align-items:center;gap:2mm">{ikon("tel", 5.2, AQUA, 2)}'
-             f'<span class="tek" style="font-size:17pt;font-weight:700;letter-spacing:.03em;line-height:1">444 10 58</span></div>'
-             f'<div class="tek" style="margin-top:1.4mm;font-size:9pt;font-weight:600;color:{AQUA}">miaparkocean.com</div></div></div>')
+    bant += (f'<div class="a" style="left:{px + 6}mm;top:{YUK - 30}mm;width:{PANEL - 12}mm;display:flex;align-items:center;justify-content:center;gap:5mm;color:#fff;filter:drop-shadow(0 .3mm 1.2mm rgba(2,24,36,.55))">'
+             f'<img src="{TILDA_BEYAZ}" style="display:block;height:14.5mm">'
+             f'<span style="width:.3mm;height:15mm;background:rgba(146,209,223,.7)"></span>'
+             f'<div><div style="display:flex;align-items:center;gap:2.2mm">{ikon("tel", 6, AQUA, 2.2)}'
+             f'<span class="tek" style="font-size:19.5pt;font-weight:700;letter-spacing:.03em;line-height:1">444 10 58</span></div>'
+             f'<div class="tek" style="margin-top:1.6mm;font-size:10.5pt;font-weight:700;color:{AQUA}">miaparkocean.com</div></div></div>')
     return (f'<div class="a" style="left:0;top:0;width:{GEN}mm;height:{YUK}mm;overflow:hidden;background:{DERIN}">'
             f'<img src="{kay("panorama-baski.jpg")}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%">'
-            f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,40,58,.5) 0,rgba(4,40,58,.22) 14%,rgba(4,40,58,0) 30%,rgba(4,40,58,0) 81%,'
-            f'rgba(4,40,58,.86) 86.5%,rgba(4,40,58,.98) 90%,{DERIN} 100%)"></div></div>'
+            f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,40,58,.5) 0,rgba(4,40,58,.22) 14%,rgba(4,40,58,0) 30%,rgba(4,40,58,0) 68%,'
+            f'rgba(4,40,58,.14) 74%,rgba(4,40,58,.38) 80%,rgba(4,40,58,.66) 85.5%,rgba(4,40,58,.86) 90%,rgba(4,40,58,.95) 94.5%,{DERIN} 100%)"></div></div>'
             f'<svg class="a" style="left:0;top:0;width:{GEN}mm;height:{YUK}mm" viewBox="0 0 {GEN} {YUK}">{cizgi}</svg>'
             + nokta + kart
             + f'<img class="a" src="{LOGO_BEYAZ}" style="left:{orta - lw / 2}mm;top:7mm;width:{lw}mm;filter:drop-shadow(0 .6mm 2mm rgba(4,40,58,.45))">'
@@ -377,7 +386,7 @@ def belge(kilavuz=False):
         et = lambda adlar: "".join(f'<div class="etiket" style="left:{TASMA + i * PANEL + 2}mm">{a}</div>' for i, a in enumerate(adlar))
         k1 = cizgi + et(["Proje Detayları", "Yaşam Alanları", "ÖN KAPAK", "Lokasyon"])
         k2 = cizgi + et(["İÇ YÜZ · 1", "İÇ YÜZ · 2", "İÇ YÜZ · 3", "İÇ YÜZ · 4"])
-    dis = acik_zemin(0, 2) + acik_zemin(3, 4) + dis_detaylar() + dis_yasam() + dis_lokasyon() + dalga(0) + dalga(1, True) + dalga(3) + dis_kapak()
+    dis = acik_zemin(0, 2) + acik_zemin(3, 4) + alt_gradyan(0, 2) + alt_gradyan(3, 4) + dis_detaylar() + dis_yasam() + dis_lokasyon() + dis_kapak()
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
             f'<div class="sayfa" id="dis">{dis}{k1}</div><div class="sayfa" id="ic">{ic_yuz()}{k2}</div></body></html>')
 
