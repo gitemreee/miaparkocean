@@ -192,9 +192,11 @@ def dis_kapak():
             f'<img class="a" src="{LOGO}" style="left:{x + (w - lw) / 2}mm;top:11mm;width:{lw}mm">'
             f'<div class="a tek" style="left:{x}mm;top:{16.5 + lh}mm;width:{w}mm;text-align:center;font-size:10.4pt;font-weight:700;letter-spacing:.28em;padding-left:.28em;color:{PETROL}">'
             f'İZMİT\'İN YENİ YAŞAM MERKEZİ</div>'
-            f'<div class="a" style="left:{x}mm;top:226mm;width:{w}mm;display:flex;justify-content:center;filter:drop-shadow(0 .4mm 1.6mm rgba(2,24,36,.7))">'
+            f'<div class="a" style="left:{x}mm;top:223mm;width:{w}mm;display:flex;justify-content:center;filter:drop-shadow(0 .4mm 1.6mm rgba(2,24,36,.7))">'
             f'<img src="{TILDA_BEYAZ}" style="height:15mm"></div>'
-            f'<div class="a" style="left:{x}mm;top:244mm;width:{w}mm;display:flex;align-items:center;justify-content:center;gap:2.8mm;color:#fff;'
+            f'<div class="a tek" style="left:{x}mm;top:239mm;width:{w}mm;text-align:center;font-size:9pt;font-weight:700;letter-spacing:.14em;padding-left:.14em;color:{AQUA};'
+            f'text-shadow:0 .3mm 1.4mm rgba(2,24,36,.8)">tildainsaat.com</div>'
+            f'<div class="a" style="left:{x}mm;top:246mm;width:{w}mm;display:flex;align-items:center;justify-content:center;gap:2.8mm;color:#fff;'
             f'text-shadow:0 .3mm 1.6mm rgba(2,24,36,.8)">{ikon("tel", 6.6, "#fff", 2.2)}'
             f'<span class="tek" style="font-size:23pt;font-weight:700;letter-spacing:.03em;line-height:1">444 10 58</span></div>')
 
@@ -319,7 +321,7 @@ def birim_karti(c):
 
 def ic_yuz():
     orta = GEN / 2
-    lw = 72
+    lw = 64
     cizgi, kart, nokta = "", "", ""
     for c in BIRIM:
         k, cz, n = birim_karti(c)
@@ -361,23 +363,57 @@ def ic_yuz():
                  f'<div style="line-height:1.18"><div class="tek" style="font-size:14.5pt;font-weight:700">{a}</div>'
                  f'<div class="tek" style="font-size:{10 if i == 0 else 13}pt;font-weight:{600 if i == 0 else 700};opacity:{.92 if i == 0 else 1}">{bb}</div></div></div>')
     px = X(3)
-    bant += (f'<div class="a" style="left:{px + 6}mm;top:{YUK - 30}mm;width:{PANEL - 12}mm;display:flex;align-items:center;justify-content:center;gap:5mm;color:#fff;filter:drop-shadow(0 .3mm 1.2mm rgba(2,24,36,.55))">'
-             f'<img src="{TILDA_BEYAZ}" style="display:block;height:14.5mm">'
-             f'<span style="width:.3mm;height:15mm;background:rgba(146,209,223,.7)"></span>'
+    bant += (f'<div class="a" style="left:{px + 4}mm;top:{YUK - 31.5}mm;width:{PANEL - 8}mm;display:flex;align-items:center;justify-content:center;gap:4.4mm;color:#fff;filter:drop-shadow(0 .3mm 1.2mm rgba(2,24,36,.55))">'
+             f'<div style="text-align:center"><img src="{TILDA_BEYAZ}" style="display:block;height:12.6mm">'
+             f'<div class="tek" style="margin-top:1.3mm;font-size:8.2pt;font-weight:700;letter-spacing:.12em;color:{AQUA}">{ILETISIM["tilda"]}</div></div>'
+             f'<span style="width:.3mm;height:17mm;background:rgba(146,209,223,.7)"></span>'
              f'<div><div style="display:flex;align-items:center;gap:2.2mm">{ikon("tel", 6, AQUA, 2.2)}'
              f'<span class="tek" style="font-size:19.5pt;font-weight:700;letter-spacing:.03em;line-height:1">444 10 58</span></div>'
-             f'<div class="tek" style="margin-top:1.6mm;font-size:10.5pt;font-weight:700;color:{AQUA}">miaparkocean.com</div></div></div>')
+             f'<div class="tek" style="margin-top:1.5mm;display:flex;align-items:center;gap:1.6mm;font-size:9.2pt;font-weight:700;color:#fff">{WA_BEYAZ.format(s=4.2)}{ILETISIM["whatsapp"]}'
+             f'<span style="width:1.6mm"></span>{ikon("insta", 4.2, "#fff", 1.9)}{ILETISIM["instagram"]}</div>'
+             f'<div class="tek" style="margin-top:1.1mm;font-size:9.2pt;font-weight:700;color:{AQUA}">{ILETISIM["web"]}</div></div></div>')
     return (f'<div class="a" style="left:0;top:0;width:{GEN}mm;height:{YUK}mm;overflow:hidden;background:{DERIN}">'
             f'<img src="{kay("panorama-baski.jpg")}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%">'
             f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,40,58,.5) 0,rgba(4,40,58,.22) 14%,rgba(4,40,58,0) 30%,rgba(4,40,58,0) 68%,'
             f'rgba(4,40,58,.14) 74%,rgba(4,40,58,.38) 80%,rgba(4,40,58,.66) 85.5%,rgba(4,40,58,.86) 90%,rgba(4,40,58,.95) 94.5%,{DERIN} 100%)"></div></div>'
             f'<svg class="a" style="left:0;top:0;width:{GEN}mm;height:{YUK}mm" viewBox="0 0 {GEN} {YUK}">{cizgi}</svg>'
             + nokta + kart
-            + f'<img class="a" src="{LOGO_BEYAZ}" style="left:{orta - lw / 2}mm;top:7mm;width:{lw}mm;filter:drop-shadow(0 .6mm 2mm rgba(4,40,58,.45))">'
+            + f'<div class="a" style="left:{orta - lw / 2 - 7}mm;top:6mm;width:{lw + 14}mm;height:{lw * b.LOGO_ORAN + 10}mm;border-radius:5mm;background:rgba(255,255,255,.96);'
+              f'box-shadow:0 1.6mm 5mm rgba(4,40,58,.35)"></div>'
+              f'<img class="a" src="{LOGO}" style="left:{orta - lw / 2}mm;top:11mm;width:{lw}mm">'
             + bant)
 
 
 # ---------------------------------------------------------------- BELGE ----
+WA_BEYAZ = eski.WA.replace("#25d366", "#fff")
+ILETISIM = dict(whatsapp="0540 028 00 41", wa_link="https://wa.me/905400280041", instagram="@miaparkocean", web="miaparkocean.com", tilda="tildainsaat.com")
+
+
+def dis_bantlar():
+    """Açık üç panelin alt bandı (koyu gradyanın üstünde beyaz): proje künyesi, sosyal olanaklar, iletişim + QR. Fiyat yok."""
+    golge = "text-shadow:0 .3mm 1.4mm rgba(2,24,36,.7)"
+    # Proje Detayları altı: künye
+    kunye = [("bloklar", "4 Blok", "Zemin + 7 Kat"), ("anahtar", "1+0 · 1+1 · 2+1", "Bahçeli Dubleks"), ("agac", "Peyzajlı Avlu", "Yaşam Alanları")]
+    k = "".join(f'<div style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center">{ikon(ik, 8.4, "#fff", 1.4)}'
+                f'<div class="tek" style="margin-top:1.5mm;font-size:10.4pt;font-weight:700;color:#fff">{a}</div>'
+                f'<div class="tek" style="margin-top:.4mm;font-size:8.4pt;font-weight:600;color:{AQUA}">{bb}</div></div>' for ik, a, bb in kunye)
+    # Yaşam Alanları altı: sosyal olanaklar
+    olanak = [("damla", "Kapalı Havuz"), ("spor", "Fitness"), ("alev", "Sauna · Hamam"), ("agac", "Oyun Parkı"), ("otopark", "Kapalı Otopark"), ("kilit", "7/24 Güvenlik")]
+    o = "".join(f'<div style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center">{ikon(ik, 8.4, "#fff", 1.4)}'
+                f'<div class="tek" style="margin-top:1.8mm;font-size:7.8pt;font-weight:700;color:#fff">{t}</div></div>' for ik, t in olanak)
+    # Lokasyon altı: iletişim + WhatsApp QR
+    satir = lambda ik, t: f'<div class="tek" style="display:flex;align-items:center;gap:2.2mm;font-size:10.6pt;font-weight:700;color:#fff">{ik}{t}</div>'
+    il = (f'<div style="flex:none;padding:1.3mm;border-radius:1.8mm;background:#fff;box-shadow:0 .6mm 2mm rgba(2,24,36,.5)"><img src="{kay("qr-whatsapp.svg")}" style="display:block;width:17.4mm;height:17.4mm"></div>'
+          f'<div style="display:flex;flex-direction:column;gap:1.7mm">'
+          + satir(WA_BEYAZ.format(s=5.2), ILETISIM["whatsapp"]) + satir(ikon("insta", 5.2, "#fff", 1.8), ILETISIM["instagram"]) + satir(ikon("kure", 5.2, "#fff", 1.8), ILETISIM["web"])
+          + '</div>'
+          f'<div style="margin-left:auto;text-align:right"><div class="tek" style="font-size:7pt;font-weight:700;letter-spacing:.16em;color:{AQUA}">WHATSAPP\'TAN YAZIN</div>'
+          f'<div class="tek" style="margin-top:1.4mm;font-size:8.4pt;font-weight:600;line-height:1.4;color:#fff">Kodu okutun,<br>hemen bilgi alın</div></div>')
+    return (f'<div class="a" style="left:{X(0, 12)}mm;top:238.6mm;width:{PANEL - 24}mm;display:flex;{golge}">{k}</div>'
+            f'<div class="a" style="left:{X(1, 8)}mm;top:241mm;width:{PANEL - 16}mm;display:flex;{golge}">{o}</div>'
+            f'<div class="a" style="left:{X(3, 12)}mm;top:237mm;width:{PANEL - 24}mm;display:flex;align-items:center;gap:5mm;{golge}">{il}</div>')
+
+
 def belge(kilavuz=False):
     k1 = k2 = ""
     if kilavuz:
@@ -386,7 +422,7 @@ def belge(kilavuz=False):
         k1 = cizgi + et(["Proje Detayları", "Yaşam Alanları", "ÖN KAPAK", "Lokasyon"])
         k2 = cizgi + et(["İÇ YÜZ · 1", "İÇ YÜZ · 2", "İÇ YÜZ · 3", "İÇ YÜZ · 4"])
     kapak_zemin, kapak_yazi = dis_kapak()
-    dis = acik_zemin(0, 2) + acik_zemin(3, 4) + kapak_zemin + alt_gradyan() + dis_detaylar() + dis_yasam() + dis_lokasyon() + kapak_yazi
+    dis = acik_zemin(0, 2) + acik_zemin(3, 4) + kapak_zemin + alt_gradyan() + dis_detaylar() + dis_yasam() + dis_lokasyon() + dis_bantlar() + kapak_yazi
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
             f'<div class="sayfa" id="dis">{dis}{k1}</div><div class="sayfa" id="ic">{ic_yuz()}{k2}</div></body></html>')
 
@@ -501,6 +537,7 @@ def hazirla():
         (fk("25-sus-havuzu.jpg"), 1, "c-sus.jpg", (.5, .66), 44),
         (os.path.join(KAYNAK, "panorama-7k.jpg"), GEN / YUK, "panorama-baski.jpg", (.5, .5), GEN),
     ]
+    b.segno.make(ILETISIM["wa_link"], error="q").save(os.path.join(KAYNAK, "qr-whatsapp.svg"), scale=10, border=1, dark=DERIN, light="#ffffff")
     rapor = []
     for yol, oran, cikti, konum, mm, *ek in isler:                # ek[0] = False: müşterinin fotoğrafı, renklerine dokunma
         w, h = kirp(yol, oran, cikti, konum, marka=not ek or ek[0], en_px=None if mm > 100 else 1200)
