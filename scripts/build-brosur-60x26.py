@@ -100,10 +100,13 @@ def acik_zemin(panel_bas, panel_son):
     return f'<div class="a" style="left:{sol}mm;top:0;width:{sag - sol}mm;height:{YUK}mm;background:linear-gradient(180deg,#fff 0,{KREM} 100%)"></div>'
 
 
+BANT = "8,66,94"                                            # alt gradyanın rengi: koyu lacivert yerine bir ton açık petrol (baskıda koyu çıkıyordu)
+
+
 def alt_gradyan():
     """Dış yüzün dört panelinde kesintisiz, tek alt gradyan: iç yüzdekiyle aynı koyu petrol, aşağıdan yukarıya sönüyor."""
-    return (f'<div class="a" style="left:0;top:0;width:{GEN}mm;height:{YUK}mm;background:linear-gradient(180deg,rgba(4,40,58,0) 78%,rgba(4,40,58,.14) 82%,'
-            f'rgba(4,40,58,.38) 86%,rgba(4,40,58,.66) 90%,rgba(4,40,58,.86) 93.5%,rgba(4,40,58,.95) 96.5%,{DERIN} 100%)"></div>')
+    return (f'<div class="a" style="left:0;top:0;width:{GEN}mm;height:{YUK}mm;background:linear-gradient(180deg,rgba({BANT},0) 78%,rgba({BANT},.13) 82%,'
+            f'rgba({BANT},.34) 86%,rgba({BANT},.6) 90%,rgba({BANT},.8) 93.5%,rgba({BANT},.9) 96.5%,rgba({BANT},.95) 100%)"></div>')
 
 
 def dalga(panel, ayna=False):
@@ -321,7 +324,7 @@ def birim_karti(c):
 
 def ic_yuz():
     orta = GEN / 2
-    lw = 64
+    lw = 70
     cizgi, kart, nokta = "", "", ""
     for c in BIRIM:
         k, cz, n = birim_karti(c)
@@ -374,13 +377,13 @@ def ic_yuz():
              f'<div class="tek" style="margin-top:1.1mm;font-size:9.2pt;font-weight:700;color:{AQUA}">{ILETISIM["web"]}</div></div></div>')
     return (f'<div class="a" style="left:0;top:0;width:{GEN}mm;height:{YUK}mm;overflow:hidden;background:{DERIN}">'
             f'<img src="{kay("panorama-baski.jpg")}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%">'
-            f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,40,58,.5) 0,rgba(4,40,58,.22) 14%,rgba(4,40,58,0) 30%,rgba(4,40,58,0) 68%,'
-            f'rgba(4,40,58,.14) 74%,rgba(4,40,58,.38) 80%,rgba(4,40,58,.66) 85.5%,rgba(4,40,58,.86) 90%,rgba(4,40,58,.95) 94.5%,{DERIN} 100%)"></div></div>'
+            f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba({BANT},0) 68%,'
+            f'rgba({BANT},.13) 74%,rgba({BANT},.34) 80%,rgba({BANT},.6) 85.5%,rgba({BANT},.8) 90%,rgba({BANT},.9) 94.5%,rgba({BANT},.95) 100%)"></div></div>'
             f'<svg class="a" style="left:0;top:0;width:{GEN}mm;height:{YUK}mm" viewBox="0 0 {GEN} {YUK}">{cizgi}</svg>'
             + nokta + kart
-            + f'<div class="a" style="left:{orta - lw / 2 - 7}mm;top:6mm;width:{lw + 14}mm;height:{lw * b.LOGO_ORAN + 10}mm;border-radius:5mm;background:rgba(255,255,255,.96);'
-              f'box-shadow:0 1.6mm 5mm rgba(4,40,58,.35)"></div>'
-              f'<img class="a" src="{LOGO}" style="left:{orta - lw / 2}mm;top:11mm;width:{lw}mm">'
+            + f'<div class="a" style="left:{orta - lw / 2 - 26}mm;top:{9 - 20}mm;width:{lw + 52}mm;height:{lw * b.LOGO_ORAN + 40}mm;'
+              f'background:radial-gradient(ellipse closest-side,rgba(255,255,255,.95) 0,rgba(255,255,255,.86) 38%,rgba(255,255,255,.45) 66%,rgba(255,255,255,0) 100%)"></div>'
+              f'<img class="a" src="{LOGO}" style="left:{orta - lw / 2}mm;top:9mm;width:{lw}mm">'
             + bant)
 
 
@@ -390,27 +393,29 @@ ILETISIM = dict(whatsapp="0540 028 00 41", wa_link="https://wa.me/905400280041",
 
 
 def dis_bantlar():
-    """Açık üç panelin alt bandı (koyu gradyanın üstünde beyaz): proje künyesi, sosyal olanaklar, iletişim + QR. Fiyat yok."""
-    golge = "text-shadow:0 .3mm 1.4mm rgba(2,24,36,.7)"
-    # Proje Detayları altı: künye
-    kunye = [("bloklar", "4 Blok", "Zemin + 7 Kat"), ("anahtar", "1+0 · 1+1 · 2+1", "Bahçeli Dubleks"), ("agac", "Peyzajlı Avlu", "Yaşam Alanları")]
-    k = "".join(f'<div style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center">{ikon(ik, 8.4, "#fff", 1.4)}'
-                f'<div class="tek" style="margin-top:1.5mm;font-size:10.4pt;font-weight:700;color:#fff">{a}</div>'
-                f'<div class="tek" style="margin-top:.4mm;font-size:8.4pt;font-weight:600;color:{AQUA}">{bb}</div></div>' for ik, a, bb in kunye)
-    # Yaşam Alanları altı: sosyal olanaklar
-    olanak = [("damla", "Kapalı Havuz"), ("spor", "Fitness"), ("alev", "Sauna · Hamam"), ("agac", "Oyun Parkı"), ("otopark", "Kapalı Otopark"), ("kilit", "7/24 Güvenlik")]
-    o = "".join(f'<div style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center">{ikon(ik, 8.4, "#fff", 1.4)}'
-                f'<div class="tek" style="margin-top:1.8mm;font-size:7.8pt;font-weight:700;color:#fff">{t}</div></div>' for ik, t in olanak)
+    """Açık üç panelin alt bandı (gradyanın üstünde beyaz). İç yüzdeki bilgileri tekrar etmez: slogan, satış ofisi, iletişim + QR. Fiyat yok."""
+    golge = "text-shadow:0 .3mm 1.4mm rgba(2,24,36,.65)"
+    etiket = lambda t: f'<div class="tek" style="font-size:7.2pt;font-weight:700;letter-spacing:.2em;color:{AQUA}">{t}</div>'
+    # Proje Detayları altı: slogan
+    slogan = (f'<div style="width:24mm;height:.45mm;background:{METAL};margin-bottom:2.6mm"></div>'
+              f'<div class="fr tek" style="font-size:19pt;font-weight:600;line-height:1.05;color:#fff">Modern yaşam, doğru yatırım.</div>'
+              f'<div style="margin-top:2.4mm">{etiket("İZMİT · MİA BÖLGESİ")}</div>')
+    # Yaşam Alanları altı: satış ofisi ve yetkili satıcı
+    ofis = (f'<div>{etiket("SATIŞ OFİSİ")}'
+            f'<div class="tek" style="margin-top:1.6mm;font-size:9.6pt;font-weight:700;line-height:1.42;color:#fff">Ömerağa Mah. Abdurrahman Yüksel Cad.<br>Bana Bak Ap. No:15/4 İzmit / Kocaeli</div></div>'
+            f'<span style="flex:none;width:.3mm;height:15mm;background:rgba(146,209,223,.6);margin-left:auto"></span>'
+            f'<div style="flex:none">{etiket("TEK YETKİLİ SATIŞ")}'
+            f'<div class="fr tek" style="margin-top:1.4mm;font-size:13.6pt;font-weight:600;line-height:1.1;color:#fff">Ocean<br>Gayrimenkul</div></div>')
     # Lokasyon altı: iletişim + WhatsApp QR
     satir = lambda ik, t: f'<div class="tek" style="display:flex;align-items:center;gap:2.2mm;font-size:10.6pt;font-weight:700;color:#fff">{ik}{t}</div>'
     il = (f'<div style="flex:none;padding:1.3mm;border-radius:1.8mm;background:#fff;box-shadow:0 .6mm 2mm rgba(2,24,36,.5)"><img src="{kay("qr-whatsapp.svg")}" style="display:block;width:17.4mm;height:17.4mm"></div>'
           f'<div style="display:flex;flex-direction:column;gap:1.7mm">'
           + satir(WA_BEYAZ.format(s=5.2), ILETISIM["whatsapp"]) + satir(ikon("insta", 5.2, "#fff", 1.8), ILETISIM["instagram"]) + satir(ikon("kure", 5.2, "#fff", 1.8), ILETISIM["web"])
           + '</div>'
-          f'<div style="margin-left:auto;text-align:right"><div class="tek" style="font-size:7pt;font-weight:700;letter-spacing:.16em;color:{AQUA}">WHATSAPP\'TAN YAZIN</div>'
+          f'<div style="margin-left:auto;text-align:right">{etiket("WHATSAPP\'TAN YAZIN")}'
           f'<div class="tek" style="margin-top:1.4mm;font-size:8.4pt;font-weight:600;line-height:1.4;color:#fff">Kodu okutun,<br>hemen bilgi alın</div></div>')
-    return (f'<div class="a" style="left:{X(0, 12)}mm;top:238.6mm;width:{PANEL - 24}mm;display:flex;{golge}">{k}</div>'
-            f'<div class="a" style="left:{X(1, 8)}mm;top:241mm;width:{PANEL - 16}mm;display:flex;{golge}">{o}</div>'
+    return (f'<div class="a" style="left:{X(0, 12)}mm;top:238.4mm;width:{PANEL - 24}mm;{golge}">{slogan}</div>'
+            f'<div class="a" style="left:{X(1, 12)}mm;top:239.4mm;width:{PANEL - 24}mm;display:flex;align-items:center;gap:5mm;{golge}">{ofis}</div>'
             f'<div class="a" style="left:{X(3, 12)}mm;top:237mm;width:{PANEL - 24}mm;display:flex;align-items:center;gap:5mm;{golge}">{il}</div>')
 
 
