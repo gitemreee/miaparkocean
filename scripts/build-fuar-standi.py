@@ -9,7 +9,8 @@ Dört tasarım (A–D), her biri fiyatlı ve fiyatsız. Her yüzey gerçek ölç
 Çıktılar (baski/fuar-standi/): her tasarım için stand fotoğrafına giydirilmiş görünüm + açılım.
 Bu aşama tasarım seçimi içindir; seçilen tasarımın baskı dosyaları ayrıca üretilir.
 
-    TMPDIR=<geçici klasör> python3.13 scripts/build-fuar-standi.py
+    TMPDIR=<geçici klasör> python3.13 scripts/build-fuar-standi.py            # dört tasarımın önizleme sayfaları
+    TMPDIR=<geçici klasör> python3.13 scripts/build-fuar-standi.py baski A B  # seçilen tasarımların baskı PDF'leri (panel panel)
 """
 
 import importlib.util
@@ -71,16 +72,24 @@ OLANAK = [("damla", "Yarı olimpik kapalı havuz"), ("spor", "Fitness salonu"), 
           ("dalga", "Süs havuzları"), ("otopark", "Kapalı otopark"), ("kilit", "7/24 güvenlik")]
 
 
+BASKI_MODU = False
+
+
 def g(ad, en=3200):
-    """Kaynak görselin tasarım aşaması için küçültülmüş kopyası (hızlı render)."""
+    """Kaynak görsel: tasarım aşamasında küçültülmüş kopya (hızlı render), baskıda tam çözünürlük."""
+    if BASKI_MODU:
+        en = 10000
     os.makedirs(ONB, exist_ok=True)
     hedef = os.path.join(ONB, f"{ad}-{en}.jpg")
     if not os.path.exists(hedef):
         Image.MAX_IMAGE_PIXELS = None
         im = Image.open(KAYNAKLAR[ad]).convert("RGB")
+        if BASKI_MODU and ad == "pano":                           # duvara giren orta bölge; fazlası PDF'i şişirmesin
+            w = round(im.height * DW / DH)
+            im = im.crop(((im.width - w) // 2, 0, (im.width - w) // 2 + w, im.height))
         if max(im.size) > en:
             im.thumbnail((en, en), Image.LANCZOS)
-        im.save(hedef, quality=90)
+        im.save(hedef, quality=93 if BASKI_MODU else 90, subsampling=0 if BASKI_MODU else 2)
     return "file://" + hedef
 
 
@@ -202,22 +211,22 @@ def duvar_panorama(fiyat):
     kart = "border-radius:40px;background:rgba(255,255,255,.95);box-shadow:0 18px 50px rgba(4,40,58,.35)"
     if fiyat:
         sol = (f'<div class="ust tek" style="font-size:30px;color:{OKYANUS}">Kampanya</div>'
-               f'<div class="tek" style="margin-top:14px;font-size:84px;font-weight:700;line-height:1;color:{PETROL}">60 AY SABİT TAKSİT</div>'
-               f'<div class="tek" style="margin-top:18px;font-size:46px;font-weight:600;color:#1f4553">699.000 TL\'den başlayan peşinat</div>'
+               f'<div class="tek" style="margin-top:14px;font-size:66px;font-weight:700;line-height:1;color:{PETROL}">60 AY SABİT TAKSİT</div>'
+               f'<div class="tek" style="margin-top:18px;font-size:42px;font-weight:600;color:#1f4553">699.000 TL\'den başlayan peşinat</div>'
                f'<div style="margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px 10px">'
                + "".join(f'<div class="tek" style="display:flex;align-items:center;gap:14px;font-size:38px;font-weight:700;color:{PETROL}">{tik(42, PETROL, "#fff")}{t}</div>' for t in YOKLAR)
                + '</div>')
     else:
         sol = (f'<div class="ust tek" style="font-size:30px;color:{OKYANUS}">İzmit · MİA Bölgesi</div>'
                f'<div class="fr" style="margin-top:14px;font-size:104px;line-height:1.04;color:{PETROL}">Modern yaşam,<br>doğru yatırım.</div>'
-               f'<div class="tek" style="margin-top:26px;font-size:40px;font-weight:700;color:#1f4553">4 Blok · Zemin + 7 Kat · 1+0 · 1+1 · 2+1</div>')
+               f'<div style="margin-top:26px;font-size:40px;font-weight:700;line-height:1.35;color:#1f4553">4 Blok · Zemin + 7 Kat<br>1+0 · 1+1 · 2+1 Bahçe Dubleks</div>')
     sag = (f'<div class="ust tek" style="font-size:30px;color:{OKYANUS}">Bilgi ve Randevu</div>'
-           f'<div class="tek" style="margin-top:12px;display:flex;align-items:center;gap:20px">{ikon("tel", 84, PETROL, 2.2)}'
-           f'<span style="font-size:128px;font-weight:700;line-height:1;color:{PETROL}">444 10 58</span></div>'
-           f'<div style="margin-top:26px;display:flex;align-items:center;gap:28px"><img src="{QR}" style="width:190px;height:190px">'
-           f'<div><div class="tek" style="font-size:40px;font-weight:700;color:#1f4553">WhatsApp 0540 028 00 41</div>'
-           f'<div class="tek" style="margin-top:10px;font-size:40px;font-weight:700;color:#1f4553">@miaparkocean</div>'
-           f'<div class="tek" style="margin-top:10px;font-size:40px;font-weight:700;color:{OKYANUS}">miaparkocean.com</div></div></div>')
+           f'<div class="tek" style="margin-top:12px;display:flex;align-items:center;gap:18px">{ikon("tel", 72, PETROL, 2.2)}'
+           f'<span style="font-size:108px;font-weight:700;line-height:1;color:{PETROL}">444 10 58</span></div>'
+           f'<div style="margin-top:26px;display:flex;align-items:center;gap:26px"><img src="{QR}" style="width:176px;height:176px">'
+           f'<div><div class="tek" style="font-size:35px;font-weight:700;color:#1f4553">WhatsApp 0540 028 00 41</div>'
+           f'<div class="tek" style="margin-top:10px;font-size:35px;font-weight:700;color:#1f4553">@miaparkocean</div>'
+           f'<div class="tek" style="margin-top:10px;font-size:35px;font-weight:700;color:{OKYANUS}">miaparkocean.com</div></div></div>')
     lw = 700
     s = (f'<img class="a" src="{g("pano", 6000)}" style="left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%">'
          f'<div class="a" style="left:{DW / 2 - 760}px;top:-220px;width:1520px;height:1100px;background:radial-gradient(ellipse closest-side,rgba(255,255,255,.95) 0,'
@@ -241,14 +250,22 @@ def duvar_lokasyon(fiyat):
     for ad, fx, fy, taraf in b60.LOK_NOKTA:
         x, y = fx * hw, fy * hh
         yer = f"right:{hw - x + 26:.0f}px" if taraf == "sol" else f"left:{x + 26:.0f}px"
+        uzun = len(ad) > 20
+        ad = ad.replace("Kocaeli Meslek ", "Kocaeli Meslek<br>") if uzun else ad
         et += (f'<div class="a" style="left:{x - 13:.0f}px;top:{y - 13:.0f}px;width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid {PETROL}"></div>'
-               f'<div class="a tek" style="top:{y - 30:.0f}px;{yer};padding:10px 22px 9px;border-radius:14px;background:rgba(255,255,255,.95);color:{PETROL};font-size:40px;font-weight:700;'
+               f'<div class="a tek" style="top:{y - (54 if uzun else 30):.0f}px;{yer};line-height:1.2;padding:10px 22px 9px;border-radius:14px;background:rgba(255,255,255,.95);color:{PETROL};font-size:40px;font-weight:700;'
                f'box-shadow:0 6px 18px rgba(0,0,0,.4)">{ad}</div>')
-    R, H, lg = 215, 575, 318
-    yol = f"M{R},{H} C{R * .5},{H * .74} 0,{H * .58} 0,{R} A{R},{R} 0 1 1 {2 * R},{R} C{2 * R},{H * .58} {R * 1.5},{H * .74} {R},{H} Z"
-    igne = (f'<svg class="a" style="left:{px - R - 20:.0f}px;top:{py - H - 20:.0f}px;width:{2 * R + 40}px;height:{H + 60}px;overflow:visible;filter:drop-shadow(0 14px 24px rgba(0,0,0,.5))" '
-            f'viewBox="-20 -20 {2 * R + 40} {H + 60}"><path d="{yol}" fill="#fff" stroke="{PETROL}" stroke-width="12" stroke-linejoin="round"/></svg>'
-            f'<img class="a" src="{LOGO}" style="left:{px - lg / 2:.0f}px;top:{py - H + R - lg * LOGO_ORAN / 2 + 6:.0f}px;width:{lg}px">')
+    # Logo balonu: ucu projenin konumunda; gövdesi panel birleşiminin (x = 945) sağında kalsın diye sağa yatık.
+    R, lg = 175, 258                                             # sağındaki Derince Limanı etiketine değmeyecek kadar
+    bx = max(px, PW - hx + R + 24)                               # balon merkezi (harita kutusuna göre)
+    by = py - 380
+    sekil = lambda ek, renk: (f'<circle cx="{bx:.0f}" cy="{by:.0f}" r="{R + ek}" fill="{renk}"/>'
+                              f'<path d="M{px:.0f},{py + ek * 1.6:.0f} L{bx - R * .78 - ek:.0f},{by + R * .64:.0f} L{bx + R * .2 + ek:.0f},{by + R * .99 + ek:.0f} Z" fill="{renk}" '
+                              f'stroke="{renk}" stroke-width="{ek * 2}" stroke-linejoin="round"/>')
+    igne = (f'<svg class="a" style="left:0;top:0;width:{hw}px;height:{hh}px;overflow:visible;filter:drop-shadow(0 14px 24px rgba(0,0,0,.5))" viewBox="0 0 {hw} {hh}">'
+            + sekil(11, PETROL) + sekil(0, "#fff") + '</svg>'
+            f'<img class="a" src="{LOGO}" style="left:{bx - lg / 2:.0f}px;top:{by - lg * LOGO_ORAN / 2 + 4:.0f}px;width:{lg}px">'
+            f'<div class="a" style="left:{px - 11:.0f}px;top:{py - 11:.0f}px;width:22px;height:22px;border-radius:50%;background:{PETROL};border:5px solid #fff"></div>')
     kutu = "".join(f'<div style="display:flex;flex-direction:column;align-items:center;text-align:center">'
                    f'<div style="width:130px;height:130px;border-radius:50%;background:#fff;border:3px solid {AQUA};display:flex;align-items:center;justify-content:center;'
                    f'box-shadow:0 8px 20px rgba(4,40,58,.14)">{ikon(ik, 72, PETROL, 1.5)}</div>'
@@ -486,7 +503,64 @@ def pafta(kod, t, fiyat, yuzeyler):
     return sayfa
 
 
+PDF_JS = r"""
+const fs = require("fs");
+const { chromium } = require("playwright");
+(async () => {
+  const isler = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+  const t = await chromium.launch();
+  for (const is of isler) {
+    const s = await t.newPage();
+    await s.goto("file://" + is.html);
+    await s.evaluate(() => document.fonts.ready);
+    await s.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0));
+    await s.pdf({ path: is.pdf, preferCSSPageSize: true, printBackground: true });
+    await s.close();
+  }
+  await t.close();
+})();
+"""
+
+
+def baski(kodlar):
+    """Seçilen tasarımların baskı PDF'leri, gerçek ölçüde (1:1). Duvarlar panel panel: her duvar 3 sayfa, sayfa = 94,5 × 240 cm.
+    Yazılar ve şekiller vektör. Taşma payı yok (paneller profillerin arasına takılır).
+    .pg'deki contain:strict şart: yoksa Chromium, kırpılan duvarı taşma sayıp sayfayı 2/3'e küçültüyor."""
+    global BASKI_MODU
+    BASKI_MODU = True
+    mm = 96 / 25.4                                               # tasarımda 1 px = 1 mm
+    gec = tempfile.mkdtemp(prefix="fuar-baski-")
+    isler = []
+    for kod in kodlar:
+        t = TASARIM[kod]
+        for fiyat in (True, False):
+            ad = f"{kod}-{'fiyatli' if fiyat else 'fiyatsiz'}"
+            klasor = os.path.join(OUT, "baski", ad)
+            os.makedirs(klasor, exist_ok=True)
+            yz = [("sol-duvar-3-panel", t["sol"](fiyat), PW, DH, 3), ("arka-duvar-3-panel", t["arka"](fiyat), PW, DH, 3), ("sag-duvar-3-panel", t["sag"](fiyat), PW, DH, 3),
+                  ("alinlik-150x40", alinlik(t["alinlik"]), AW, AH, 1), ("banko-95x85", banko(t["banko"]), BW_, BH_, 1)]
+            for y_ad, govde, w, h, n in yz:
+                sayfalar = "".join(f'<div class="pg"><div style="position:absolute;left:{-i * w}mm;top:0"><div style="zoom:{mm}">{govde}</div></div></div>' for i in range(n))
+                html = os.path.join(gec, f"{ad}-{y_ad}.html")
+                open(html, "w", encoding="utf-8").write(
+                    f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}@page {{ size:{w}mm {h}mm; margin:0; }}'
+                    f'html,body {{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }}'
+                    f'.pg {{ contain:strict; position:relative; width:{w}mm; height:{h}mm; overflow:hidden; page-break-after:always; }} .pg:last-child {{ page-break-after:auto; }}'
+                    f'</style></head><body>{sayfalar}</body></html>')
+                isler.append(dict(html=html, pdf=os.path.join(klasor, f"MIA-stand-{ad}-{y_ad}.pdf")))
+    js, jp = os.path.join(gec, "pdf.cjs"), os.path.join(gec, "isler.json")
+    open(js, "w").write(PDF_JS)
+    json.dump(isler, open(jp, "w"))
+    npm = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()
+    subprocess.run(["node", js, jp], check=True, env={**os.environ, "NODE_PATH": npm})
+    for is_ in isler:
+        print("  →", os.path.relpath(is_["pdf"], ROOT), f"{os.path.getsize(is_['pdf']) / 1048576:.1f} MB")
+
+
 def main():
+    import sys
+    if len(sys.argv) > 2 and sys.argv[1] == "baski":             # python3.13 scripts/build-fuar-standi.py baski A B
+        return baski(sys.argv[2:])
     os.makedirs(OUT, exist_ok=True)
     gec = tempfile.mkdtemp(prefix="fuar-")
     isler, plan = [], {}
