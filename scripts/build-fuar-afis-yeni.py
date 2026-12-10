@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Fuar afişi, yeni yerleşim: organizatör afişinin öğeleri aynı (başlık, alt başlık, tarih, İstanbul silüeti, WOW Hotel,
-konum, B6–B7) ama silüet küçültüldü; ROCSHOMES çıkarıldı; Tilda İnşaat + MİA Park Ocean logoları, site ve telefon büyüdü.
+konum, stand numarası) ama silüet küçültüldü; ROCSHOMES çıkarıldı; Tilda İnşaat + MİA Park Ocean logoları, site ve telefon büyüdü.
 
 Yazılar yeniden dizildi (keskin); silüet, otel fotoğrafı ve ROCSHOMES logosu kaynak afişten kesildi
 (sosyal-medya/fuar-afis/kaynak-afis.jpg, 1080×1350). Çıktı 1080×1350 ve 2160×2700.
@@ -133,7 +133,7 @@ body {{ width:{px(1080)}; height:{px(1350)}; position:relative; overflow:hidden;
      background:linear-gradient(135deg,#fff1c0 0%,#e7c374 30%,#c9973f 62%,#f0cf86 100%);box-shadow:0 {px(12)} {px(28)} rgba(0,0,0,.45),inset 0 {px(2)} 0 rgba(255,255,255,.6);
      display:flex;align-items:center;justify-content:center;gap:{px(18)};color:#0b1a44">
   <span class="tek" style="font-size:{px(23)};font-weight:800;letter-spacing:.24em">STAND</span>
-  <span class="tek" style="font-size:{px(58)};font-weight:800;letter-spacing:.01em">B6 – B7</span></div>
+  <span class="tek" style="font-size:{px(66)};font-weight:800;letter-spacing:.01em">B2</span></div>
 <!-- Logo paneli: cam efekti, altın kenar -->
 <div class="a" style="left:{px(kx)};top:{px(ky)};width:{px(kw)};height:{px(kh)};border-radius:{px(30)};
      background:linear-gradient(160deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.035) 45%,rgba(255,255,255,.02) 100%);
